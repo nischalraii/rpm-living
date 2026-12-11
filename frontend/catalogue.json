@@ -1,0 +1,132 @@
+{
+  "currency": "NPR",
+  "price_minor_unit": "paisa",
+  "categories": [
+    "helmets",
+    "gear",
+    "parts",
+    "accessories",
+    "maintenance"
+  ],
+  "products": [
+    {
+      "id": 1,
+      "slug": "apex-carbon",
+      "name": "Apex Carbon Helmet",
+      "category": "helmets",
+      "price_npr": 48500,
+      "price_paisa": 4850000,
+      "image": "img-24.jpg",
+      "variants": {
+        "sizes": [
+          "S",
+          "M",
+          "L",
+          "XL"
+        ],
+        "colors": [
+          "Matte Carbon / Tan Leather"
+        ]
+      },
+      "description": "Full-carbon road helmet with a Pinlock 120 Max insert, finished in matte carbon with tan leather trim."
+    },
+    {
+      "id": 2,
+      "slug": "heritage-waxed-riding-jacket",
+      "name": "Heritage Waxed Riding Jacket",
+      "category": "gear",
+      "price_npr": 36000,
+      "price_paisa": 3600000,
+      "image": "img-22.jpg",
+      "variants": {
+        "sizes": [],
+        "colors": []
+      },
+      "description": "Waxed cotton riding jacket with CE-approved armour, cut for Kathmandu winters and daily commutes."
+    },
+    {
+      "id": 3,
+      "slug": "akrapovic-slip-on-exhaust-ktm-390",
+      "name": "Akrapovič Slip-On Exhaust — KTM 390",
+      "category": "parts",
+      "price_npr": 84000,
+      "price_paisa": 8400000,
+      "image": "img-07.jpg",
+      "variants": {
+        "sizes": [],
+        "colors": []
+      },
+      "description": "Titanium slip-on exhaust for the KTM 390: less weight, a deeper note, and a bolt-on fit."
+    },
+    {
+      "id": 4,
+      "slug": "brembo-cnc-master-cylinder",
+      "name": "Brembo CNC Master Cylinder",
+      "category": "parts",
+      "price_npr": 32500,
+      "price_paisa": 3250000,
+      "image": "img-02.jpg",
+      "variants": {
+        "sizes": [],
+        "colors": []
+      },
+      "description": "CNC-machined radial master cylinder for sharper, more consistent brake feel."
+    },
+    {
+      "id": 5,
+      "slug": "kevlar-moto-riding-gloves",
+      "name": "Kevlar Moto Riding Gloves",
+      "category": "gear",
+      "price_npr": 12500,
+      "price_paisa": 1250000,
+      "image": "img-19.jpg",
+      "variants": {
+        "sizes": [],
+        "colors": []
+      },
+      "description": "Kevlar-reinforced leather gloves with hard knuckle protection for everyday riding."
+    },
+    {
+      "id": 6,
+      "slug": "ohlins-rear-monoshock-re-650",
+      "name": "Öhlins Rear Monoshock — RE 650",
+      "category": "parts",
+      "price_npr": 115000,
+      "price_paisa": 11500000,
+      "image": "img-12.jpg",
+      "variants": {
+        "sizes": [],
+        "colors": []
+      },
+      "description": "Fully adjustable rear monoshock valved for the Royal Enfield 650 platform."
+    },
+    {
+      "id": 7,
+      "slug": "biltwell-moto-2-0-goggles",
+      "name": "Biltwell Moto 2.0 Goggles",
+      "category": "accessories",
+      "price_npr": 9800,
+      "price_paisa": 980000,
+      "image": "img-05.jpg",
+      "variants": {
+        "sizes": [],
+        "colors": []
+      },
+      "description": "Classic moto goggles with an anti-fog lens and a trimmed frame that fits under most helmets."
+    },
+    {
+      "id": 8,
+      "slug": "motul-300v-factory-line-15w50-4l",
+      "name": "Motul 300V Factory Line 15W50 (4L)",
+      "category": "maintenance",
+      "price_npr": 14200,
+      "price_paisa": 1420000,
+      "image": "img-09.jpg",
+      "variants": {
+        "sizes": [],
+        "colors": []
+      },
+      "description": "Fully synthetic 15W50 racing oil in a four-litre pack for high-revving twins."
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+@import 'tailwindcss';
+
+@source '../js';
+
+@source not '../../src';
+@source not '../../storage';
+@source not '../../target';
+
+/* The prototype's Tailwind config, as Tailwind v4 theme tokens. */
+@theme {
+    --color-surface: #faf9f5;
+    --color-surface-bright: #faf9f5;
+    --color-surface-dim: #dbdad6;
+    --color-surface-variant: #e3e2df;
+    --color-surface-container-lowest: #ffffff;
+    --color-surface-container-low: #f5f4f0;
+    --color-surface-container: #efeeea;
+    --color-surface-container-high: #e9e8e4;
+    --color-surface-container-highest: #e3e2df;
+    --color-on-surface: #1b1c1a;
+    --color-on-surface-variant: #444846;
+    --color-inverse-surface: #30312e;
+    --color-inverse-on-surface: #f2f1ed;
+    --color-outline: #747875;
+    --color-outline-variant: #c4c7c4;
+    --color-primary: #171918;
+    --color-on-primary: #ffffff;
+    --color-primary-container: #1a1c1b;
+    --color-secondary: #a1401c;
+    --color-on-secondary: #ffffff;
+    --color-secondary-container: #ff875d;
+    --color-on-secondary-container: #732100;
+    --color-tertiary: #000000;
+    --color-on-tertiary: #ffffff;
+    --color-error: #ba1a1a;
+    --color-on-error: #ffffff;
+    --color-error-container: #ffdad6;
+    --color-on-error-container: #93000a;
+
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-space: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'Space Grotesk', ui-monospace, monospace;
+}
+
+body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-space);
+}
+
+.material-symbols-outlined {
+    font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24;
+}
+
+::-webkit-scrollbar {
+    display: none;
+}

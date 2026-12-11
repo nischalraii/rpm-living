@@ -1,0 +1,60 @@
+use laravel::auth::{Authenticatable, RememberToken};
+use laravel::hash::PasswordHash;
+use laravel::model::{Faker, HasMany, IntoCreate, create, factory, model};
+use laravel::time::Timestamp;
+
+use crate::models::{Address, Cart, Order, PaymentMethod, SavedVehicle, Wishlist};
+
+#[model]
+#[derive(Authenticatable)]
+pub struct User {
+    pub id: i64,
+    pub name: String,
+    pub email: String,
+    pub email_verified_at: Option<Timestamp>,
+    #[serde(skip)]
+    pub password: PasswordHash,
+    #[serde(skip)]
+    pub remember_token: Option<RememberToken>,
+    #[default]
+    pub is_admin: bool,
+    /// Nullable: a customer may sign up without giving a number.
+    pub phone: Option<String>,
+    pub created_at: Timestamp,
+    pub updated_at: Timestamp,
+
+    #[has_many]
+    pub cart: HasMany<Cart>,
+    #[has_many]
+    pub addresses: HasMany<Address>,
+    #[has_many]
+    pub orders: HasMany<Order>,
+    #[has_many]
+    pub payment_methods: HasMany<PaymentMethod>,
+    #[has_many]
+    pub saved_vehicles: HasMany<SavedVehicle>,
+    #[has_many]
+    pub wishlists: HasMany<Wishlist>,
+}
+
+#[factory(User)]
+pub struct UserFactory;
+
+impl UserFactory {
+    fn definition(fake: &mut Faker) -> impl IntoCreate<User> {
+        create!(User {
+            name: fake.name(),
+            email: fake.unique().email(),
+            email_verified_at: laravel::now(),
+            password: "password",
+        })
+    }
+
+    pub fn unverified(self) -> Self {
+        self.state(|user, _| user.email_verified_at(None::<Timestamp>))
+    }
+
+    pub fn admin(self) -> Self {
+        self.state(|user, _| user.is_admin(true))
+    }
+}

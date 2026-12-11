@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RPM LIVING — Motorcycle Apparel & High-Performance Gear</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Material Symbols: Exact link requirement -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-variant": "#e3e2df",
+            "inverse-on-surface": "#f2f1ed",
+            "tertiary-fixed": "#e4e2dc",
+            "surface-container": "#efeeea",
+            "tertiary-fixed-dim": "#c8c7c1",
+            "tertiary": "#000000",
+            "on-surface": "#1b1c1a",
+            "on-primary-fixed-variant": "#454746",
+            "surface-container-highest": "#e3e2df",
+            "on-error": "#ffffff",
+            "error-container": "#ffdad6",
+            "primary": "#171918",
+            "on-primary-fixed": "#1a1c1b",
+            "secondary-fixed": "#ffdbd0",
+            "surface-container-high": "#e9e8e4",
+            "on-secondary": "#ffffff",
+            "tertiary-container": "#1b1c18",
+            "on-primary": "#ffffff",
+            "outline-variant": "#c4c7c4",
+            "inverse-surface": "#30312e",
+            "on-tertiary-fixed": "#1b1c18",
+            "on-secondary-fixed": "#390c00",
+            "surface-container-lowest": "#ffffff",
+            "on-surface-variant": "#444846",
+            "secondary-fixed-dim": "#ffb59d",
+            "surface": "#faf9f5",
+            "primary-fixed-dim": "#c6c7c5",
+            "on-tertiary-container": "#84847f",
+            "on-tertiary": "#ffffff",
+            "surface-container-low": "#f5f4f0",
+            "secondary": "#a1401c",
+            "error": "#ba1a1a",
+            "surface-bright": "#faf9f5",
+            "on-primary-container": "#838482",
+            "surface-tint": "#5d5f5d",
+            "inverse-primary": "#c6c7c5",
+            "surface-dim": "#dbdad6",
+            "background": "#faf9f5",
+            "on-tertiary-fixed-variant": "#474743",
+            "on-background": "#1b1c1a",
+            "on-secondary-container": "#732100",
+            "on-error-container": "#93000a",
+            "primary-container": "#1a1c1b",
+            "on-secondary-fixed-variant": "#812905",
+            "primary-fixed": "#e2e3e0",
+            "outline": "#747875",
+            "secondary-container": "#ff875d"
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          fontFamily: {
+            display: ["Space Grotesk", "sans-serif"],
+            headline: ["Space Grotesk", "sans-serif"],
+            body: ["Inter", "sans-serif"],
+            mono: ["Space Grotesk", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    h1, h2, h3, h4, h5, h6, .font-space { font-family: 'Space Grotesk', sans-serif; }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+
+  <!-- React & Router CDNs exactly as instructed -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/history@5/umd/history.development.js"></script>
+  <script src="https://unpkg.com/react-router@6.3.0/umd/react-router.development.js"></script>
+  <script src="https://unpkg.com/react-router-dom@6.3.0/umd/react-router-dom.development.js"></script>
+  <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-secondary selection:text-white">
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+    const { createRoot } = ReactDOM;
+    const { MemoryRouter, Routes, Route, Link, useNavigate, useLocation } = ReactRouterDOM;
+
+    // --- Mock Data & Global Context ---
+    const initialCart = [
+      {
+        id: 1,
+        title: "Apex Carbon Helmet",
+        code: "RPM-HLM-08",
+        ref: "AC-904-BLK",
+        price: 48500,
+        spec: "Size M • Matte Charcoal • ECE 22.06",
+        img: "https://lh3.googleusercontent.com/aida-public/AB6AXuBke2xBxiopQZzId9RGJWXCQmtiiwpYDaGths_dSCkpJGiEJeVEuce6wfI9TF_i9EX7QlOSHdQ7kTQ2-k89zTxaDvgPVr9N7DQDJPNSdOpFQNUgVfgUdCHpAxSSw8aAxJ6_NmdlRBma7Eaho1K2KkaMbXjIeo9iLRDsgstWYh_FaC6YschNvaofGOzSi6SzOWe2V26EtE9nxiTIkbG0IaszrMcsp8CkXDaUEhcYUkc",
+        qty: 1
+      },
+      {
+        id: 2,
+        title: "Valkyrie Riding Jacket",
+        code: "RPM-JKT-02",
+        ref: "VK-500D-BLK",
+        price: 32800,
+        spec: "Size L • D3O Armor • Waterproof",
+        img: "https://lh3.googleusercontent.com/aida-public/AB6AXuDLHbxugJLAhFi9ValDJ4rywVuzSCjQWR-8K_W_jI36GNlGglqVs6PqU1Gz2wk9VZvKGHPSt2Lp4oTnsdv_xct6D9MAZJ9Pvp_em28VfdEKVVfzllCuJ8w7VypmQZ35JnjnuHwg_SyPbSyu1UIijMUhrEMbMZnNAi6JmUA4gByy-E9k-pszvWrZNaEgjWwmph8GpNvcCJtqeKXolIxnPzviE9I5eYhGwhGWtvik5Ks",
+        qty: 1
+      },
+      {
+        id: 3,
+        title: "Titanium Heat Shield",
+        code: "RPM-ACC-05",
+        ref: "TI-EXH-05",
+        price: 11500,
+        spec: "Universal Fit • Raw Grade-5 Ti",
+        img: "https://lh3.googleusercontent.com/aida-public/AB6AXuCs0p2ygR9nLImGusivzYxFDsXqtX3YpjPl5u9MpIvKz1rHQjx63_emp5n8uw6-UIFmiWDXPC9-Qza4fVbmlBrOPS5Di4OxTFkVV-5k8EcRFDiTRY4W4EalJHmM2JBtSlkR77F3QtutSYW1rCCd_h4l1-PUYWDz_J5acU64EDJavucWYp0nwc_ei2w63HBPssZqlaTEFa_BJpnMaz9B-Q0YjIeiT1JDG_asa80jIe0",
+        qty: 1
+      }
+    ];
+
+    const initialWishlist = [
+      {
+        id: 101,
+        title: "Apex Carbon Helmet",
+        tag: "MOD-01",
+        series: "Performance Series 04",
+        status: "In Stock • Ready to Dispatch",
+        statusColor: "emerald",
+        price: 48500,
+        desc: "Series 04 / Performance Collection • Matte Carbon / Obsidian Finish",
+        spec: "M (57-58cm)",
+        includes: "Pinlock 120 Max",
+        img: "https://lh3.googleusercontent.com/aida-public/AB6AXuDSL-9AZQ31WhwA5WUxTuRYjZHr7e7a-wG5yh53KCT3ci1sSNdV8qgPH5X8swy64Z3ZBUS76yGwrwIwB7STWi8sIpheK-Gt7QNus-NaR7Z5Im6XYEOSkV4zYt17SbgcS7IDqxWqvGqPvJ5Wf6w2reT_VZf5md9n6UHJTmdm6WcTdlEw8r9GR09bQJJqIOWNwD-BZlHaWWCdWT0qzvgbMZd-h4yxHQmzJV8kbL7EeKo"
+      },
+      {
+        id: 102,
+        title: "Valkyrie Reinforced Riding Jacket",
+        tag: "MOD-02",
+        series: "Apparel & Protective Layer",
+        status: "Low Stock — 2 Remaining in Kathmandu",
+        statusColor: "amber",
+        price: 32800,
+        desc: "Technical Cordura 500D • Level 2 D3O Armor • Black Monolith",
+        spec: "L (EU 52 / US 42)",
+        includes: "Removable Thermal Liner",
+        img: "https://lh3.googleusercontent.com/aida-public/AB6AXuDFrvaHSV-axtd1L0mS9pBycOW8Dmc7SWhMGgY92Ca5TlaoemDPBZfCcvyz-6-l4foeyGegrlc9U09hKHXpZdwIU6x_d8tkodQXECe9F5R7sThRK42LDQBL4vhbIiqx16LuBB34fCivldoja0j1s_vUgVqxr7NHkY9ePeuYjIUBVOAkIwlpNpdT1N0czZu6DoUOCBFe01rds-Natt3HvwOuMKEca_tLpBgKMoiU9jI"
+      },
+      {
+        id: 103,
+        title: "Nomad Expedition Tank Bag 18L",
+        tag: "MOD-03",
+        series: "Luggage & Utility",
+        status: "In Stock • Ready to Dispatch",
+        statusColor: "emerald",
+        price: 14200,
+        desc: "Waterproof TPU Ballistic Nylon • Quick-Lock Magnetic Base Mount",
+        spec: "Himalayan 450, KTM Adv",
+        includes: "18 Liters Expandable",
+        img: "https://lh3.googleusercontent.com/aida-public/AB6AXuDuN3hhPqUlfRluTa5tPxm8nrANGhPF5F6bOaGlVrkjTqyj18qSb2ACgOuRY59bFshHK78RFqyuE0NBVBngDWF06D-zbj0emcz4t1kZDnwkqugFbh4BF0qOlMxLi1DpdrEHfbWpxEy3TK1euVdj4XFYwhtLqGTQ6si0d3fKAmXRIyakxofsdRCIPQ5u9zAkb4gRuYqFYctGGrpC1KIJ1guN1mf9Svu9oySS1jp4wbw"
+      },
+      {
+        id: 104,
+        title: "Titanium Exhaust Heat Shield",
+        tag: "MOD-04",
+        series: "Hardware & Fabrication",
+        status: "Backorder — Dispatching Oct 05",
+        statusColor: "stone",
+        price: 11500,
+        desc: "Grade 5 Titanium • CNC Machined Mounting Brackets • Anodized",
+        spec: "Custom Spec / Scrambler",
+        includes: "142 Grams Weight",
+        img: "https://lh3.googleusercontent.com/aida-public/AB6AXuD8lOb0lTKAz7DBRZRtdQ3FjVdNIizyobup9LzstTGimZVyi5MxcYyOD043BI15RPV1f1oBueCFLsz3UPmnT654pT7Dh1wXmOOd4lEkebWw5iIQ3eoVyK5iT4jpSdLHhmMWytFxDUAc4IBxOM4qpG8icJYN0XZ6QITTbnLsa06SfF91oTnPA6Rw55Af0IYSOcLF8okhBPKyAhYkzXxJ5g5SSJanqI1IRV40R8huPwo"
+      }
+    ];
+
+    // Shared Header
+    function Header({ cartCount, wishlistCount }) {
+      const location = useLocation();
+      const [accountDropdown, setAccountDropdown] = useState(false);
+
+      return (
+        <header className="fixed top-0 left-0 right-0 w-full z-50 bg-[#F7F6F2] border-b border-[#E5E3DD]">
+          <div className="h-16 w-full px-5 md:px-10 lg:px-16 flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <img 
+                alt="RPM LIVING Logo" 
+                className="h-8 w-auto object-contain" 
+                src="https://lh3.googleusercontent.com/aida/ALJJyrCzRxcIQ11QHo8kDJRppZNXp2uT-RmMnA0cpn0I4vjTZq0Iy8I2GaJOqAhnFvNnmx95B3at6Q1x7lCPbsufpGrR4X4ku-I_9o3kfn4noXeMfz2L0ilTNuGBdcrD423tnsIGd3ovmN-1lVsKUbb1eiiZtlkKqi9YqQUtHv2_umj7mqG55q93u9mZ4jfkW9cIhGroBKlj01xxj6ggcdQhZUHJf9wol7_YB_IBnam05FAX"
+              />
+              <Link to="/" className="font-space font-medium text-lg uppercase tracking-tight text-on-surface hover:text-secondary transition-colors">
+                RPM LIVING
+              </Link>
+            </div>
+            
+            <nav className="hidden md:flex items-center gap-8 text-[11px] font-space uppercase tracking-widest">
+              <Link to="/shop" className={`transition-colors hover:text-on-surface ${location.pathname === '/shop' ? 'text-on-surface font-semibold underline underline-offset-4' : 'text-on-surface-variant'}`}>
+                Shop
+              </Link>
+              <Link to="/shop?category=brands" className="text-on-surface-variant hover:text-on-surface transition-colors">
+                Motorcycle Brands
+              </Link>
+              <Link to="/shop?category=accessories" className="text-on-surface-variant hover:text-on-surface transition-colors">
+                Accessories
+              </Link>
+            </nav>
+
+            <div className="flex items-center gap-6 text-[11px] font-space uppercase tracking-widest">
+              <Link to="/shop" className="text-on-surface-variant hover:text-on-surface transition-colors hidden sm:inline">
+                Search
+              </Link>
+              
+              <div className="relative group">
+                <Link to="/account" className={`hover:text-on-surface transition-colors ${location.pathname.startsWith('/account') ? 'text-on-surface font-semibold underline underline-offset-4' : 'text-on-surface-variant'}`}>
+                  Account
+                </Link>
+                <div className="hidden group-hover:flex flex-col absolute top-full right-0 mt-2 w-48 bg-[#F7F6F2] border border-[#E5E3DD] py-2 z-50 shadow-md">
+                  <Link to="/account" className="px-4 py-2 hover:bg-surface-container transition-colors text-xs text-on-surface">Overview</Link>
+                  <Link to="/account/addresses" className="px-4 py-2 hover:bg-surface-container transition-colors text-xs text-on-surface">Saved Addresses</Link>
+                  <Link to="/account/orders" className="px-4 py-2 hover:bg-surface-container transition-colors text-xs text-on-surface">Order History</Link>
+                  <Link to="/account/payments" className="px-4 py-2 hover:bg-surface-container transition-colors text-xs text-on-surface">Payment Methods</Link>
+                  <Link to="/account/wishlist" className="px-4 py-2 hover:bg-surface-container transition-colors text-xs text-on-surface">Wishlist ({wishlistCount})</Link>
+                </div>
+              </div>
+
+              <Link to="/cart" className={`transition-colors hover:text-on-surface ${location.pathname.startsWith('/cart') ? 'text-on-surface font-semibold underline underline-offset-4' : 'text-on-surface-variant'}`}>
+                Cart ({cartCount})
+              </Link>
+
+              <Link to="/account" className="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0">
+                <span className="material-symbols-outlined text-white text-[18px]">person</span>
+              </Link>
+            </div>
+          </div>
+        </header>
+      );
+    }
+
+    // Shared Footer
+    function Footer() {
+      return (
+        <footer className="w-full bg-[#F7F6F2] border-t border-[#E5E3DD] py-12 mt-auto">
+          <div className="w-full px-5 md:px-10 lg:px-16 flex flex-col md:flex-row items-baseline justify-between gap-6">
+            <div className="flex flex-col gap-1">
+              <span className="font-space text-lg font-medium uppercase tracking-tight text-on-surface">RPM LIVING</span>
+              <span className="font-mono text-xs text-on-surface-variant">Kathmandu • Nepal (NPR)</span>
+            </div>
+            <nav className="flex flex-wrap items-center gap-6 text-[11px] font-space uppercase tracking-wider text-on-surface-variant">
+              <Link to="/shop" className="hover:text-on-surface transition-colors">Shop</Link>
+              <Link to="/account/addresses" className="hover:text-on-surface transition-colors">Saved Addresses</Link>
+              <a href="#contact" onClick={(e) => { e.preventDefault(); alert("Atelier Support: +977 1 4410000 | concierge@rpmliving.com.np"); }} className="hover:text-on-surface transition-colors">Contact</a>
+              <span className="hover:text-on-surface transition-colors cursor-pointer" onClick={() => alert("Complimentary white-glove Valley delivery within 24 hours. Nationwide 3-4 days.")}>Shipping & Returns</span>
+              <a href="https://instagram.com" target="_blank" rel="noreferrer" className="hover:text-on-surface transition-colors">Instagram</a>
+              <span className="hover:text-on-surface transition-colors cursor-pointer" onClick={() => alert("Privacy standard: PCI-DSS tokenized checkout.")}>Privacy Policy</span>
+            </nav>
+          </div>
+        </footer>
+      );
+    }
+
+    // Account Sidebar Component
+    function AccountSidebar({ activeTab }) {
+      const navigate = useNavigate();
+      return (
+        <aside className="lg:col-span-4 xl:col-span-3 flex flex-col gap-6">
+          <div className="bg-surface-container-lowest p-6 border border-surface-container-highest shadow-sm relative">
+            <div className="absolute top-0 left-0 w-1 h-full bg-primary"></div>
+            <div className="flex items-start justify-between pb-3 border-b border-surface-container-high">
+              <div>
+                <span className="font-space text-[10px] uppercase text-on-surface-variant tracking-wider block">Customer Record</span>
+                <h2 className="font-space text-lg uppercase font-medium text-on-surface mt-1">Siddhartha Thapa</h2>
+              </div>
+              <span className="px-2 py-0.5 bg-surface-container-high font-mono text-[10px] text-on-surface uppercase">804-NP</span>
+            </div>
+            <div className="pt-3 space-y-1.5 font-mono text-xs text-on-surface-variant">
+              <div className="flex justify-between items-center">
+                <span>PHONE:</span>
+                <span className="text-on-surface font-medium">+977 9801234567</span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span>STATUS:</span>
+                <span className="text-secondary font-medium uppercase">Verified Fleet Rider</span>
+              </div>
+              <div className="truncate text-xs text-on-surface-variant pt-1">
+                siddhartha.thapa@rpmliving.np
+              </div>
+            </div>
+          </div>
+
+          <nav className="flex flex-col border border-surface-container-highest bg-surface-container-lowest shadow-sm">
+            <Link 
+              to="/account" 
+              className={`flex items-center justify-between p-4 border-b border-surface-container-high transition-colors ${activeTab === 'profile' ? 'bg-primary text-on-primary font-semibold' : 'text-on-surface hover:bg-surface-container-low'}`}
+            >
+              <div className="flex items-center gap-3 font-space text-[11px] uppercase tracking-wider">
+                <span className={activeTab === 'profile' ? 'text-white/60' : 'text-on-surface-variant font-mono'}>01</span>
+                <span>Profile & Vehicles</span>
+              </div>
+              <span className="material-symbols-outlined text-[16px]">{activeTab === 'profile' ? 'arrow_forward' : 'chevron_right'}</span>
+            </Link>
+
+            <Link 
+              to="/account/orders" 
+              className={`flex items-center justify-between p-4 border-b border-surface-container-high transition-colors ${activeTab === 'orders' ? 'bg-primary text-on-primary font-semibold' : 'text-on-surface hover:bg-surface-container-low'}`}
+            >
+              <div className="flex items-center gap-3 font-space text-[11px] uppercase tracking-wider">
+                <span className={activeTab === 'orders' ? 'text-white/60' : 'text-on-surface-variant font-mono'}>02</span>
+                <span>Order History</span>
+              </div>
+              <span className="font-mono text-[10px] px-1.5 py-0.5 bg-surface-container text-on-surface">3 Active</span>
+            </Link>
+
+            <Link 
+              to="/account/addresses" 
+              className={`flex items-center justify-between p-4 border-b border-surface-container-high transition-colors ${activeTab === 'addresses' ? 'bg-primary text-on-primary font-semibold' : 'text-on-surface hover:bg-surface-container-low'}`}
+            >
+              <div className="flex items-center gap-3 font-space text-[11px] uppercase tracking-wider">
+                <span className={activeTab === 'addresses' ? 'text-white/60' : 'text-on-surface-variant font-mono'}>03</span>
+                <span>Saved Addresses</span>
+              </div>
+              <span className="material-symbols-outlined text-[16px]">{activeTab === 'addresses' ? 'arrow_forward' : 'chevron_right'}</span>
+            </Link>
+
+            <Link 
+              to="/account/payments" 
+              className={`flex items-center justify-between p-4 border-b border-surface-container-high transition-colors ${activeTab === 'payments' ? 'bg-primary text-on-primary font-semibold' : 'text-on-surface hover:bg-surface-container-low'}`}
+            >
+              <div className="flex items-center gap-3 font-space text-[11px] uppercase tracking-wider">
+                <span className={activeTab === 'payments' ? 'text-white/60' : 'text-on-surface-variant font-mono'}>04</span>
+                <span>Payment Methods</span>
+              </div>
+              <span className="font-mono text-[10px] text-on-surface-variant">eSewa/Khalti</span>
+            </Link>
+
+            <Link 
+              to="/account/wishlist" 
+              className={`flex items-center justify-between p-4 transition-colors ${activeTab === 'wishlist' ? 'bg-primary text-on-primary font-semibold' : 'text-on-surface hover:bg-surface-container-low'}`}
+            >
+              <div className="flex items-center gap-3 font-space text-[11px] uppercase tracking-wider">
+                <span className={activeTab === 'wishlist' ? 'text-white/60' : 'text-on-surface-variant font-mono'}>05</span>
+                <span>Wishlist</span>
+              </div>
+              <span className="font-mono text-[10px] px-1.5 py-0.5 bg-surface-container text-on-surface">4 Items</span>
+            </Link>
+          </nav>
+
+          <div className="p-3 text-center">
+            <button 
+              onClick={() => { alert("Session disconnect completed."); navigate('/'); }}
+              className="font-space text-[11px] uppercase tracking-widest text-on-surface-variant hover:text-error transition-colors"
+            >
+              [ Disconnect Session / Sign Out ]
+            </button>
+          </div>
+        </aside>
+      );
+    }
+
+    // 1. SCREEN 1: Home Page
+    function HomeScreen({ onAddToCart }) {
+      const navigate = useNavigate();
+
+      return (
+        <div className="flex flex-col w-full">
+          {/* Hero */}
+          <section className="relative w-full h-[901px] min-h-[580px] flex items-end justify-start overflow-hidden bg-surface-container">
+            <div 
+              className="absolute inset-0 w-full h-full bg-cover bg-center transition-transform duration-1000 ease-out hover:scale-[1.01]" 
+              style={{ backgroundImage: `url('https://lh3.googleusercontent.com/aida-public/AB6AXuBke2xBxiopQZzId9RGJWXCQmtiiwpYDaGths_dSCkpJGiEJeVEuce6wfI9TF_i9EX7QlOSHdQ7kTQ2-k89zTxaDvgPVr9N7DQDJPNSdOpFQNUgVfgUdCHpAxSSw8aAxJ6_NmdlRBma7Eaho1K2KkaMbXjIeo9iLRDsgstWYh_FaC6YschNvaofGOzSi6SzOWe2V26EtE9nxiTIkbG0IaszrMcsp8CkXDaUEhcYUkc')` }}
+            ></div>
+            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent pointer-events-none"></div>
+            
+            <div className="relative z-10 w-full px-5 md:px-10 lg:px-16 pb-16 flex flex-col md:flex-row md:items-end justify-between gap-6">
+              <div className="max-w-2xl flex flex-col gap-2">
+                <span className="font-space text-[11px] text-white/80 tracking-[0.2em] uppercase">RPM LIVING • MOTORCYCLE APPAREL & GEAR</span>
+                <h1 className="font-space text-5xl md:text-6xl text-white tracking-tight uppercase leading-none font-semibold">
+                  RPM LIVING
+                </h1>
+                <p className="font-space text-base md:text-lg text-white/90 uppercase tracking-widest mt-1">
+                  PARTS. GEAR. EVERYTHING FOR THE RIDE.
+                </p>
+              </div>
+              <div className="shrink-0">
+                <Link 
+                  to="/shop" 
+                  className="inline-block bg-primary text-on-primary font-space text-[12px] uppercase tracking-[0.15em] px-10 py-5 transition-all duration-200 hover:bg-secondary active:scale-[0.99]"
+                >
+                  Shop Now
+                </Link>
+              </div>
+            </div>
+          </section>
+
+          {/* Categories */}
+          <section className="w-full px-5 md:px-10 lg:px-16 py-20 bg-surface">
+            <div className="w-full flex flex-col md:flex-row md:items-baseline justify-between mb-12 border-b border-surface-variant pb-4">
+              <div>
+                <span className="font-mono text-xs uppercase text-on-surface-variant">01 / Curated Collections</span>
+                <h2 className="font-space text-3xl uppercase text-on-surface mt-1 tracking-tight">Categories</h2>
+              </div>
+              <Link to="/shop" className="font-space text-[11px] uppercase text-on-surface hover:text-secondary transition-colors underline underline-offset-8 mt-4 md:mt-0 tracking-wider">
+                Explore Full Archive
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+              {[
+                { name: "Helmets", path: "/product/apex-carbon", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuCqMkwn21pQlA4nYTQL76-Kf-2cO81mdIY2SnGy_Z4QI0DZco2fAjp3XBh1fAuIzgTzy0zKodfeKlIAaxpG1mpGpvNhb7VZaQFb-a5yYe5YRM2P5YvK9pAX9Q4Sj4KMVifM2xY5-dtbVy88fSvXyhToCEb285k5A3ipDu04PT2BgFmzjL6CDUKUUP-LkOSaZJtKskdPGp8GVnOsl1WsLfGjI_q-H6NxA_SkEMuUSDY" },
+                { name: "Riding Gear", path: "/shop", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuA05DScSG3dbIOxHNXcFXC_KsWT4B0tkO_7Yq6JXQIpjnCemwjB6o_KtxUfO0jJTytWBlfHEW7Np8WEVlJYi9CL7QINBzJZqyfwdh1XYs-tIIGPLQFrFHP81glAl7Yy3FkyVw5SV5z4XQ2c8UQd_rNF5gGJlBavc5kZMkRVkyv5R5RfGcKXJ9nCdAl_wHMZ0YHWlChVloZGofR-aJpIOtgIf5DuZ5jgwtGTM13OsZs" },
+                { name: "Accessories", path: "/shop", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuCsNtx6RBH8t8sd--tufKhlQ582Egbnv_8bJeqs93YkDatbw1j5vQdqMLemPofLoG1zkKlBLewq8KT1J7APZBcCGYhLa-BJOC2Su8tvbnPokRY_klX6J984vRbAT7mIKR5RcF_aJIXatOsBkytJyQXFNpviQ2cagpeh3gZpLne26IoEuB3fbZaNeC0GMJrVTfl3CkNtGSl_s3OYrI9s0gooDJDoDlXpBMESu4uYi8Y" },
+                { name: "Parts", path: "/shop", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuCs0p2ygR9nLImGusivzYxFDsXqtX3YpjPl5u9MpIvKz1rHQjx63_emp5n8uw6-UIFmiWDXPC9-Qza4fVbmlBrOPS5Di4OxTFkVV-5k8EcRFDiTRY4W4EalJHmM2JBtSlkR77F3QtutSYW1rCCd_h4l1-PUYWDz_J5acU64EDJavucWYp0nwc_ei2w63HBPssZqlaTEFa_BJpnMaz9B-Q0YjIeiT1JDG_asa80jIe0" },
+                { name: "Maintenance", path: "/shop", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuC8VHR3dQ5Iq4_LpA7irTnvnK29MSWSY_We5TAxn4CHpyabModeOm_qw8aVR-DRmbEDl1Q9TxlwfBGSiVENhV5Sl5XoN9GgwMTM_d44pMp6jniF7ame5NzYqpH3lAyv7zOSYF0R9hJXSgO30eDz0ajug6XxSt2pz21qtGPRvDcCM3BOiO75kArqybEDodhKHo1mtNqviCIDFHNsRsaSwamNoEpaTOPdPeuG_CDqNxY" },
+                { name: "Apparel", path: "/shop", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuCxU-hPGwPqKgReA8BfJC5P94dq9gI1gn-WQ-cB4RRRXa9gkJDkC3gaGJuh2vBO_l_1fXOjkal5L82JLxy87VvU0lo0_pyqXc_UMRckTD-zkvss6xccPHG0GTwsBy_J1k6IT4EfxHGE7kGwt1_dGh95DpgXrKYyHIZM4R5NbzljGy0XeBB1tYBHW8bOS6-kFZ-rmlGPt4U82p6Bxj-eFhh3JbeYcJk5j2Q7ePz-brQ" }
+              ].map((cat, i) => (
+                <Link to={cat.path} key={i} className="group flex flex-col cursor-pointer">
+                  <div className="w-full aspect-[4/5] bg-surface-container overflow-hidden mb-3 relative">
+                    <img className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" src={cat.img} alt={cat.name} />
+                    <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/5 transition-colors duration-300"></div>
+                  </div>
+                  <span className="font-space text-sm uppercase tracking-tight text-on-surface group-hover:text-secondary transition-colors font-medium">
+                    {cat.name}
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </section>
+
+          {/* Featured Pieces */}
+          <section className="w-full px-5 md:px-10 lg:px-16 py-20 bg-surface-container-low border-t border-surface-variant">
+            <div className="w-full flex items-baseline justify-between mb-12">
+              <div>
+                <span className="font-mono text-xs uppercase text-on-surface-variant">02 / Selected Works</span>
+                <h2 className="font-space text-3xl uppercase text-on-surface mt-1 tracking-tight">Featured Pieces</h2>
+              </div>
+              <span className="font-mono text-xs text-on-surface-variant hidden md:inline-block">KATHMANDU STUDIO</span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+              {[
+                { id: 1, title: "Apex Carbon Helmet", price: "NPR 48,500", link: "/product/apex-carbon", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuDn0fjfFIlhf1sxQxxGVA2i97ETayNP4t7qJcPb8dvUJWB_PDBWURg_Dc-YTPEw-e1Qog9kshYRUG2Tk-_UcD4BuKHM9Gn19162tMuKRp5op7hLX0WGnzvWb4LJZc4JXmTqT-SFjGgGeOCXjDSOd3ffspJ4yRr66LA8KFGGm0eM8qzLCuki2GxgWbS8QF8wg5bRl9xLGCz4hXkqCLXgxHUNMRKJVkM39NWEHdiLpEc" },
+                { id: 2, title: "Heritage Waxed Riding Jacket", price: "NPR 36,000", link: "/shop", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuDLHbxugJLAhFi9ValDJ4rywVuzSCjQWR-8K_W_jI36GNlGglqVs6PqU1Gz2wk9VZvKGHPSt2Lp4oTnsdv_xct6D9MAZJ9Pvp_em28VfdEKVVfzllCuJ8w7VypmQZ35JnjnuHwg_SyPbSyu1UIijMUhrEMbMZnNAi6JmUA4gByy-E9k-pszvWrZNaEgjWwmph8GpNvcCJtqeKXolIxnPzviE9I5eYhGwhGWtvik5Ks" },
+                { id: 3, title: "Brembo Radial Brake Caliper Kit", price: "NPR 52,000", link: "/shop", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuC1y--5R1ORfI5CqcWI-pFhspUaEiSX4hf6KFtMQGA7duEY19IhXMVpCAFaaAug7s5Vl-WYgmDEjLftIH6Icopz6spHFBU6PvFYlCK-rfdfAsoi-RMs6RQHo5RTEhOKhNmQS_nkl0-K0v_oWikX4PQ5vg_QTLrsIgIJUiUMBm8cixkaUCHzAzOSE-WHgmoPvd5fnPypDCQJfiWXkUPduIudbtHkIYsRlNy-ufQkQcc" },
+                { id: 4, title: "Kevlar Reinforced Moto Gloves", price: "NPR 12,500", link: "/shop", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuD99ecECZF6MgzAVQmVELpxfwR8b93eEofi56TTXX2jPCODfsnwYTjxtsfDuZgIxqj5nM-OJ28cCeX5kzIcRDpIl9br86LCpVHl76FtZXj89-vkttxyMYSDeOfHoJU8z2cKID-2w9I3xKjVDUmVNBkZ1PymDDm_9XPsrUGI3pTTgN4wcHme2AqAU3Dckz1Ru_9C-4bEPqGh0tTujNVcSaVnkI97jQGmjysgjiQA2Ig" }
+              ].map((item, idx) => (
+                <div key={idx} className="group flex flex-col">
+                  <div className="relative w-full aspect-square bg-white overflow-hidden mb-3 flex items-center justify-center border border-surface-variant/40">
+                    <img className="w-full h-full transition-transform duration-500 ease-out group-hover:scale-105 object-cover" src={item.img} alt={item.title} />
+                    <button 
+                      onClick={(e) => {
+                        e.preventDefault();
+                        const icon = e.currentTarget.querySelector('span');
+                        icon.classList.toggle('text-secondary');
+                        icon.style.fontVariationSettings = icon.classList.contains('text-secondary') ? "'FILL' 1" : "'FILL' 0";
+                      }}
+                      className="absolute top-3 right-3 p-2 text-on-surface-variant hover:text-secondary transition-colors"
+                    >
+                      <span className="material-symbols-outlined text-[20px]">favorite</span>
+                    </button>
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    <Link to={item.link} className="font-space text-base uppercase tracking-tight text-on-surface group-hover:text-secondary transition-colors font-medium">
+                      {item.title}
+                    </Link>
+                    <span className="font-space text-sm font-semibold text-on-surface">{item.price}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        </div>
+      );
+    }
+
+    // 2. SCREEN 2: Account Overview Screen
+    function AccountOverviewScreen() {
+      const navigate = useNavigate();
+
+      return (
+        <div className="w-full px-5 md:px-10 lg:px-16 py-12">
+          <div className="flex flex-col gap-2 max-w-4xl mb-10">
+            <div className="flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-secondary"></span>
+              <span className="font-space text-[11px] uppercase tracking-widest text-on-surface-variant font-semibold">My Account</span>
+            </div>
+            <h1 className="font-space text-4xl uppercase tracking-tight text-on-surface font-medium">My Account & Profile</h1>
+            <p className="font-body text-sm text-on-surface-variant max-w-2xl">Manage your profile details, orders, saved addresses, and payment methods.</p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <AccountSidebar activeTab="profile" />
+
+            <div className="lg:col-span-8 flex flex-col gap-12">
+              {/* Garage */}
+              <section className="flex flex-col gap-4">
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-2 border-b border-surface-variant gap-2">
+                  <div>
+                    <span className="font-space text-[10px] uppercase tracking-widest text-on-surface-variant font-semibold">Saved Garage</span>
+                    <h3 className="font-space text-2xl uppercase text-on-surface font-medium">Saved Motorcycles / Vehicles</h3>
+                  </div>
+                  <span className="font-mono text-xs text-on-surface-variant">2 Units in Fleet</span>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="bg-surface-container-lowest p-4 flex flex-col justify-between gap-4 shadow-sm border border-surface-variant/40">
+                    <div className="flex flex-col gap-1">
+                      <div className="flex items-center justify-between">
+                        <span className="font-mono text-xs text-on-surface-variant">VIN: RE650-NP-9921</span>
+                        <span className="px-1.5 py-0.5 bg-surface-container font-space text-[10px] uppercase text-secondary">Verified Spec</span>
+                      </div>
+                      <h4 className="font-space text-base uppercase text-on-surface font-medium">Royal Enfield Continental GT 650</h4>
+                      <p className="text-xs text-on-surface-variant">2023 Edition • British Racing Green</p>
+                    </div>
+                    <div className="relative w-full h-36 bg-surface-container overflow-hidden">
+                      <img className="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfInNq7wTFVvv--IRE9ZxmeO9Y6za15isvOMCibaQ_yLX96eLIuM-b--49DBkmXxAe8peFnb_VvlmruYn4yFOZH3zEn3-KvThf8eBSoiPrJ5ENC7FSnp6bSoxLNQlThTKmVA1s2L5dPpuJPG1-YI17MYioq9YvsbvcxSJc1DzKH_p6DMiPRQI7s96NOvtcqAb59qefHpdviR4BIResHkxiVvmUeL7eABD0r7VNwfU" alt="RE Continental GT" />
+                    </div>
+                    <div className="flex flex-col gap-1 pt-2 border-t border-surface-variant">
+                      <span className="font-space text-[10px] uppercase text-on-surface-variant">Compatible Parts</span>
+                      <p className="text-xs text-on-surface">Verified fit for exhaust, handlebar & suspension accessories.</p>
+                    </div>
+                  </div>
+
+                  <div className="bg-surface-container-lowest p-4 flex flex-col justify-between gap-4 shadow-sm border border-surface-variant/40">
+                    <div className="flex flex-col gap-1">
+                      <div className="flex items-center justify-between">
+                        <span className="font-mono text-xs text-on-surface-variant">VIN: KTM390-ADV-4081</span>
+                        <span className="px-1.5 py-0.5 bg-surface-container font-space text-[10px] uppercase text-on-surface">Standard Spec</span>
+                      </div>
+                      <h4 className="font-space text-base uppercase text-on-surface font-medium">KTM 390 Adventure</h4>
+                      <p className="text-xs text-on-surface-variant">2022 Edition • Ceramic White</p>
+                    </div>
+                    <div className="relative w-full h-36 bg-surface-container overflow-hidden">
+                      <img className="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgJAxsOU-qvBroKVnbQub_aFo8Xj1X_IWdWFWVd2q4YseWBrctHJd-ujiLeLDNavHJsV9tiG5RpsjqFuMMKd8YuskfEzGCCaGDwJ7AtXGfEvD5LoHJKgIg-0NVPKxk-i1jumnZlsnUib_F1oQ3SDjDIgyYqkpg-3YB6oqh6XxKSwLdyDDTGgqHUOZQpaFuNL1Y_pvxOh_gdu7Kt54bQjQve9wGA2LiZPgJg0T4Eo4" alt="KTM 390" />
+                    </div>
+                    <div className="flex flex-col gap-1 pt-2 border-t border-surface-variant">
+                      <span className="font-space text-[10px] uppercase text-on-surface-variant">Compatibility Status</span>
+                      <p className="text-xs text-on-surface">Verified for Luggage Subframes, WP Suspension Guards & Barkbusters.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <button 
+                  onClick={() => alert("Vehicle Registration: VIN verification service active.")}
+                  className="w-full py-3 bg-surface-container-low hover:bg-surface-container text-on-surface transition-colors flex items-center justify-center gap-2 font-space text-xs uppercase tracking-widest border border-surface-variant/40"
+                >
+                  <span className="material-symbols-outlined text-[16px]">add</span>
+                  <span>+ Add Motorcycle</span>
+                </button>
+              </section>
+
+              {/* Recent Orders Snippet */}
+              <section className="flex flex-col gap-4">
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-2 border-b border-surface-variant gap-2">
+                  <div>
+                    <span className="font-space text-[10px] uppercase tracking-widest text-on-surface-variant font-semibold">Order Telemetry</span>
+                    <h3 className="font-space text-2xl uppercase text-on-surface font-medium">Recent Orders</h3>
+                  </div>
+                  <Link to="/account/orders" className="font-space text-xs uppercase text-secondary hover:text-on-surface transition-colors">
+                    View All Orders (8) →
+                  </Link>
+                </div>
+
+                <div className="flex flex-col gap-3">
+                  <div className="bg-surface-container-lowest p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm border border-surface-variant/40">
+                    <div className="flex flex-col gap-1 max-w-md">
+                      <div className="flex items-center gap-2 font-mono text-xs">
+                        <span className="text-on-surface font-semibold">#RPM-ORD-9024</span>
+                        <span className="text-on-surface-variant">• 14 Oct 2024</span>
+                      </div>
+                      <h4 className="font-space text-base uppercase text-on-surface font-medium">Apex Carbon Helmet + Kevlar Gloves</h4>
+                      <p className="text-xs text-on-surface-variant">Dispatched via Specialized Himalayan Courier</p>
+                      <div className="flex items-center gap-2 mt-1">
+                        <span className="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+                        <span className="font-space text-[10px] uppercase text-secondary font-semibold">In Transit — Out for Delivery</span>
+                      </div>
+                    </div>
+                    <div className="flex md:flex-col items-end justify-between md:justify-center gap-2">
+                      <span className="font-space text-lg font-semibold text-on-surface">NPR 61,000</span>
+                      <Link to="/order/RPM-ORD-9024" className="px-4 py-2 bg-primary hover:bg-secondary text-on-primary font-space text-[11px] uppercase tracking-wider transition-colors">
+                        Track Order
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // 3. SCREEN 3: Shop Catalogue
+    function ShopScreen() {
+      const [filterCategory, setFilterCategory] = useState("all");
+      const [filterPrice, setFilterPrice] = useState("all");
+      const [sort, setSort] = useState("featured");
+
+      const products = [
+        { id: 1, title: "Apex Carbon Helmet", price: 48500, category: "helmets", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuDSL-9AZQ31WhwA5WUxTuRYjZHr7e7a-wG5yh53KCT3ci1sSNdV8qgPH5X8swy64Z3ZBUS76yGwrwIwB7STWi8sIpheK-Gt7QNus-NaR7Z5Im6XYEOSkV4zYt17SbgcS7IDqxWqvGqPvJ5Wf6w2reT_VZf5md9n6UHJTmdm6WcTdlEw8r9GR09bQJJqIOWNwD-BZlHaWWCdWT0qzvgbMZd-h4yxHQmzJV8kbL7EeKo" },
+        { id: 2, title: "Heritage Waxed Riding Jacket", price: 36000, category: "gear", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuDFrvaHSV-axtd1L0mS9pBycOW8Dmc7SWhMGgY92Ca5TlaoemDPBZfCcvyz-6-l4foeyGegrlc9U09hKHXpZdwIU6x_d8tkodQXECe9F5R7sThRK42LDQBL4vhbIiqx16LuBB34fCivldoja0j1s_vUgVqxr7NHkY9ePeuYjIUBVOAkIwlpNpdT1N0czZu6DoUOCBFe01rds-Natt3HvwOuMKEca_tLpBgKMoiU9jI" },
+        { id: 3, title: "Akrapovič Slip-On Exhaust — KTM 390", price: 84000, category: "parts", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuBvrKOnVJ3ag32160jfX3DEX6VmTPdiSJUI8qKuXDqsM6uUPnN2EHunhO2-txD4MTZdNj9m7w23lOuHP7Wf4rWfRSR90xic3qWA4B-jIRKalHPFJtiEB9pcbHONHWUqpwxsvfeOo9EVefO1klh35mwgv86VE03G9e_1r9STj1zWMfer76TymC6lfjJyhf1RAT7oQHJJ4lEi5Yxdi_Sxz9zn9R5Am7d810qwpFRBv2g" },
+        { id: 4, title: "Brembo CNC Master Cylinder", price: 32500, category: "parts", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuAKWm4fBuECblLJH9npcrxAp8rzcnJN6MIrUdtO0brBxuMnapPPot10cEvsuNQtAvsfescLfurp1Ll_PVfQygG2vT_N372cbi9dvmY9SUjcO3Fz6EGT4mTdKgpv5XoHTDPncdIiwvC9aIjStMqWwu37t8KFE-ewonyhA8IQrINkkfoOzAXCAHvPesS_O6n5yALtzFwGKJqoK44ngumXBRKHsBvGF8Ym8WKM8PhbSWM" },
+        { id: 5, title: "Kevlar Moto Riding Gloves", price: 12500, category: "gear", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuD2j98OATN569cQSsKOlCndcrUMpRPmbHGL60XXoF0fswtCzS8g5sOguhbMXiZcLYu0mI9QMWe1q6ptqttytiVqrkiUmUOPZjQnf0dj1DrJucFPgqBbL9Nm0W3D6wFary73-G0E-xT8AoJ_csE2ChaQE7d3SKX0tx9yelxmi8A2DvL33sbeZs6IcGLscXXUFCw-rTukMcnx9HZpL63LDv6n3LLcleNkr00fMPuvHOs" },
+        { id: 6, title: "Öhlins Rear Monoshock — RE 650", price: 115000, category: "parts", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuCdXUMZuOhCGKH48KcIfvyi67GTOv8zYKJ4B8XrdX2tkQHAWlFdM0Yqmu5khbKDMRAX1qIfGycgLtafETLEAYcEtOMbtrpvJaGrkixKibcXABb9LXnwvlRWVRhygGIZoe22ACXgSTP8c4U6sEVWUinatSMXIQ_Q5k428tzcpLYBY-kGKBDxCJ-P9_Q1lf6Hu6z-apW6nID9Ndbo2bqApEToEqcbZpUWDppaSp6otYQ" },
+        { id: 7, title: "Biltwell Moto 2.0 Goggles", price: 9800, category: "accessories", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuBehijzOl-DK47wC2Kh1kQPhi4jMcULlX4Bml0NQWIDc5u9xJN69nlpa-B11EKyxuW88T421J89x-KKifXkQRyU_9YB4umlCYjWdMYmpBPzdozInjzqfnHn2_DpnhE7TyU2WhdRL8LaOEnYYNBdT1MgG5dJuRHjYFM2b5_DXoAcI1VhlTIxygZz5FHu1MVEJmi1a943q3Kxo9j2RScE2vhmNVz1ZP4HvN8DHlB-1Nc" },
+        { id: 8, title: "Motul 300V Factory Line 15W50 (4L)", price: 14200, category: "maintenance", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuC2j5V9E_Ps8_-Al8zEMVDvdym980biKfAWAzXMY0Kv778lpL519UD7tp-YVu36SBGr_sTIIeuNvLe-g5kowaD35bKa9VCPKXVRu-mrkD8Jl_6YnSrNbCryf5j7EESAfOwZw2Y_BSX9m3K7d9RmowJZqwUDicABRypu-J06Hu1-4UWWSeyCPCmEjLDtQgXjmf_A1VZ8gtQJPjbqGS_9WTR1Z40Seq8AehBxlOsJ0XE" }
+      ];
+
+      const filtered = products.filter(p => {
+        if (filterCategory !== 'all' && p.category !== filterCategory) return false;
+        if (filterPrice === 'under-15k' && p.price >= 15000) return false;
+        if (filterPrice === '15k-50k' && (p.price < 15000 || p.price > 50000)) return false;
+        if (filterPrice === 'above-50k' && p.price <= 50000) return false;
+        return true;
+      });
+
+      return (
+        <div className="flex flex-col w-full">
+          <section className="w-full px-5 md:px-10 lg:px-16 pt-12 pb-6">
+            <div className="flex flex-col md:flex-row md:items-baseline justify-between gap-4">
+              <div className="flex items-baseline gap-4">
+                <h1 className="font-space text-3xl uppercase tracking-tight text-on-surface font-medium">Shop Catalogue</h1>
+                <span className="font-mono text-xs text-on-surface-variant uppercase">[{filtered.length} Units Available]</span>
+              </div>
+              <div className="flex items-center gap-6">
+                <span className="font-mono text-xs text-on-surface-variant tracking-wider uppercase">Kathmandu Studio Edition</span>
+                <span className="h-1.5 w-1.5 rounded-full bg-secondary"></span>
+                <span className="font-space text-[10px] uppercase text-on-surface tracking-widest font-semibold">NPR / All Duties Inc.</span>
+              </div>
+            </div>
+          </section>
+
+          {/* Discreet Filter Strip */}
+          <section className="w-full px-5 md:px-10 lg:px-16 sticky top-16 z-30 bg-surface/95 backdrop-blur-sm py-4 border-b border-surface-variant/40">
+            <div className="w-full bg-surface-container-low px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-4">
+              <div className="flex flex-wrap items-center gap-6">
+                <div className="flex flex-col">
+                  <label className="font-space text-[10px] uppercase text-on-surface-variant">Category</label>
+                  <select 
+                    value={filterCategory} 
+                    onChange={(e) => setFilterCategory(e.target.value)}
+                    className="bg-transparent font-space text-sm text-on-surface pr-4 py-0 focus:outline-none cursor-pointer"
+                  >
+                    <option value="all">All Categories</option>
+                    <option value="helmets">Helmets</option>
+                    <option value="gear">Riding Gear</option>
+                    <option value="parts">Parts</option>
+                    <option value="accessories">Accessories</option>
+                    <option value="maintenance">Maintenance</option>
+                  </select>
+                </div>
+                
+                <span className="h-6 w-px bg-surface-variant hidden sm:block"></span>
+
+                <div className="flex flex-col">
+                  <label className="font-space text-[10px] uppercase text-on-surface-variant">Price Range</label>
+                  <select 
+                    value={filterPrice} 
+                    onChange={(e) => setFilterPrice(e.target.value)}
+                    className="bg-transparent font-space text-sm text-on-surface pr-4 py-0 focus:outline-none cursor-pointer"
+                  >
+                    <option value="all">All Prices</option>
+                    <option value="under-15k">Under NPR 15,000</option>
+                    <option value="15k-50k">NPR 15,000 – 50,000</option>
+                    <option value="above-50k">Above NPR 50,000</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3">
+                <label className="font-space text-[10px] uppercase text-on-surface-variant">Sort</label>
+                <select 
+                  value={sort} 
+                  onChange={(e) => setSort(e.target.value)}
+                  className="bg-transparent font-mono text-xs uppercase text-on-surface focus:outline-none cursor-pointer tracking-wider"
+                >
+                  <option value="featured">Featured</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="price-desc">Price: High to Low</option>
+                </select>
+              </div>
+            </div>
+          </section>
+
+          {/* Product Gallery Grid */}
+          <section className="w-full px-5 md:px-10 lg:px-16 py-12">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12">
+              {filtered.map((item) => (
+                <article key={item.id} className="group flex flex-col cursor-pointer">
+                  <Link to="/product/apex-carbon" className="relative w-full aspect-[4/5] bg-surface-container-low overflow-hidden flex items-center justify-center border border-surface-variant/30">
+                    <img className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" src={item.img} alt={item.title} />
+                    <button 
+                      onClick={(e) => { 
+                        e.preventDefault(); 
+                        const span = e.currentTarget.querySelector('span');
+                        span.classList.toggle('text-secondary');
+                      }}
+                      className="absolute top-3 right-3 text-on-surface-variant hover:text-secondary p-1"
+                    >
+                      <span className="material-symbols-outlined text-[20px]">favorite</span>
+                    </button>
+                  </Link>
+                  <div className="mt-4 flex flex-col gap-1">
+                    <Link to="/product/apex-carbon" className="font-space text-base uppercase text-on-surface group-hover:text-secondary transition-colors font-medium">
+                      {item.title}
+                    </Link>
+                    <span className="font-space text-sm font-semibold text-on-surface">NPR {item.price.toLocaleString()}</span>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        </div>
+      );
+    }
+
+    // 4. SCREEN 4: Order Details & Live Tracking (#RPM-ORD-9024)
+    function OrderDetailScreen() {
+      return (
+        <div className="flex flex-col w-full text-on-surface">
+          <section className="w-full px-5 md:px-10 lg:px-16 pt-8 pb-6 border-b border-surface-variant bg-surface">
+            <div className="max-w-7xl mx-auto flex flex-col gap-4">
+              <div className="flex items-center justify-between">
+                <Link to="/account/orders" className="inline-flex items-center gap-2 font-space text-xs uppercase tracking-widest text-on-surface-variant hover:text-secondary transition-colors">
+                  <span className="material-symbols-outlined text-base">arrow_back</span>
+                  Return to Account / Orders
+                </Link>
+                <div className="flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+                  <span className="font-mono text-xs uppercase text-on-surface-variant">Live Order Tracking</span>
+                </div>
+              </div>
+              <div className="flex flex-col lg:flex-row lg:items-baseline justify-between gap-4 pt-2">
+                <div className="flex flex-col sm:flex-row sm:items-baseline gap-3">
+                  <h1 className="font-space text-3xl uppercase tracking-tight text-on-surface font-medium">
+                    Order #RPM-ORD-9024
+                  </h1>
+                  <span className="px-2.5 py-1 bg-surface-container border border-surface-variant font-space text-[10px] uppercase tracking-wider text-secondary font-semibold">
+                    In Transit — Out for Delivery
+                  </span>
+                </div>
+                <div className="font-mono text-xs text-on-surface-variant flex flex-wrap gap-4">
+                  <span>Placed: 14 Oct 2024, 16:42 NPT</span>
+                  <span>•</span>
+                  <span>eSewa Ref: ESW-8849201</span>
+                  <span>•</span>
+                  <span className="text-on-surface font-medium">Settled: NPR 61,000</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <div className="w-full px-5 md:px-10 lg:px-16 py-12">
+            <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+              {/* Left Manifest */}
+              <div className="lg:col-span-7 xl:col-span-8 flex flex-col gap-10">
+                <section className="flex flex-col">
+                  <div className="flex items-center justify-between pb-4 border-b border-surface-variant">
+                    <h2 className="font-space text-xs uppercase tracking-widest text-on-surface-variant font-semibold">Order Items (2)</h2>
+                    <span className="font-mono text-xs text-on-surface-variant">Packed & Inspected</span>
+                  </div>
+
+                  <div className="py-6 border-b border-surface-variant flex flex-col sm:flex-row gap-6 items-start">
+                    <div className="w-36 h-36 bg-surface-container shrink-0 overflow-hidden relative">
+                      <img className="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsLIgcWHTNiWDnz8JZZQbLGS3M-Bu-WTvWPtqlBCzHw1yqg443o2IfHkNrMrx24oS9IqJPLtDF4TTndgB-IL61DPzmFmoo76bOTFeYq7AVaAFjp8k1EfL6U2KT_cBF7-XFc4ugX2Y6mZZpVVN_GUVKckTBf76LgMrbmmvLydHB63pZies_Ca1q1aitAMVNPa0JZXMWY40MGH6XL4Ti6Gg0FIlh5S0QtFJGHvA3Z6E" alt="Helmet" />
+                    </div>
+                    <div className="flex flex-col justify-between flex-grow">
+                      <div>
+                        <div className="flex items-baseline justify-between">
+                          <h3 className="font-space text-lg uppercase text-on-surface font-medium">Apex Carbon Helmet</h3>
+                          <span className="font-space text-base font-semibold">NPR 48,500</span>
+                        </div>
+                        <p className="text-sm text-on-surface-variant mt-1">Matte Carbon / Tan Leather • Size: M (57–58cm)</p>
+                        <div className="grid grid-cols-2 gap-2 pt-2 font-mono text-xs text-on-surface-variant">
+                          <div>Ref: AC-904-BLK</div>
+                          <div>Cert: ECE 22.06 Approved</div>
+                        </div>
+                      </div>
+                      <div className="pt-4 mt-4 flex items-center justify-between border-t border-surface-variant/40">
+                        <span className="font-mono text-xs text-on-surface-variant">Qty: 01</span>
+                        <Link to="/product/apex-carbon" className="font-space text-[10px] uppercase tracking-wider text-secondary underline">View Specs</Link>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="py-6 border-b border-surface-variant flex flex-col sm:flex-row gap-6 items-start">
+                    <div className="w-36 h-36 bg-surface-container shrink-0 overflow-hidden relative">
+                      <img className="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZIjuNUsgGYxxQSMzgckPaJbNPV8k9hQ5E7GFWBKlpPW4p1RQXzkzVP2OgbVd2SA4iTmDNshGrKPE7Ll92eUOz3Dy_1ps1ZiHscrmFx6PUXbGkjYugM8yq72cKkjzDmQNUHouo9fgCPQksw9wq3dTcjybkDc5mGMm83p2oX4iacQ-Qr7ePmotwUFZRnI5vRer0f5eq1ppsM1dzIJgY9w_3xQ656LxOMm9d-DKSraQ" alt="Gloves" />
+                    </div>
+                    <div className="flex flex-col justify-between flex-grow">
+                      <div>
+                        <div className="flex items-baseline justify-between">
+                          <h3 className="font-space text-lg uppercase text-on-surface font-medium">Kevlar Moto Riding Gloves</h3>
+                          <span className="font-space text-base font-semibold">NPR 12,500</span>
+                        </div>
+                        <p className="text-sm text-on-surface-variant mt-1">Heritage Tan Leather • Size: Large</p>
+                        <div className="grid grid-cols-2 gap-2 pt-2 font-mono text-xs text-on-surface-variant">
+                          <div>Ref: KG-012-TAN</div>
+                          <div>Palm: Double Layer Aramid</div>
+                        </div>
+                      </div>
+                      <div className="pt-4 mt-4 flex items-center justify-between border-t border-surface-variant/40">
+                        <span className="font-mono text-xs text-on-surface-variant">Qty: 01</span>
+                        <Link to="/shop" className="font-space text-[10px] uppercase tracking-wider text-secondary underline">View Catalog</Link>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                {/* Tracking Progress */}
+                <section className="flex flex-col pt-4">
+                  <div className="flex items-center justify-between pb-4 border-b border-surface-variant">
+                    <h2 className="font-space text-xs uppercase tracking-widest text-on-surface-variant font-semibold">Order Status & Tracking</h2>
+                    <span className="font-mono text-xs text-on-surface">KTM-EXP-99201</span>
+                  </div>
+
+                  <div className="relative pl-8 mt-6 border-l border-surface-variant flex flex-col gap-8">
+                    <div className="relative">
+                      <span className="absolute -left-[39px] top-1 w-3.5 h-3.5 rounded-full bg-primary border-4 border-surface"></span>
+                      <span className="font-space text-xs uppercase text-on-surface font-semibold">1. Order Placed & Payment Confirmed</span>
+                      <p className="text-xs text-on-surface-variant mt-0.5">14 Oct, 16:45 NPT • eSewa Instant Settlement</p>
+                    </div>
+
+                    <div className="relative">
+                      <span className="absolute -left-[39px] top-1 w-3.5 h-3.5 rounded-full bg-primary border-4 border-surface"></span>
+                      <span className="font-space text-xs uppercase text-on-surface font-semibold">2. Quality Check & Packaging Completed</span>
+                      <p className="text-xs text-on-surface-variant mt-0.5">15 Oct, 09:30 NPT • Certified by Kathmandu Atelier</p>
+                    </div>
+
+                    <div className="relative">
+                      <span className="absolute -left-[40px] top-0.5 w-4 h-4 rounded-full bg-secondary ring-4 ring-secondary/20 border-2 border-surface"></span>
+                      <div className="flex items-center gap-2">
+                        <span className="font-space text-sm uppercase text-secondary font-bold">3. Out For Delivery</span>
+                        <span className="text-[10px] bg-secondary text-white px-1.5 py-0.5 uppercase font-mono">Active</span>
+                      </div>
+                      <p className="text-sm text-on-surface mt-1">Package handed over to specialized courier (Ramesh Adhikari). En route to Lazimpat.</p>
+                    </div>
+
+                    <div className="relative opacity-60">
+                      <span className="absolute -left-[39px] top-1 w-3.5 h-3.5 rounded-full bg-surface-variant border-4 border-surface"></span>
+                      <span className="font-space text-xs uppercase text-on-surface-variant font-medium">4. Delivered</span>
+                      <p className="text-xs text-on-surface-variant mt-0.5">Estimated Today, 16:30 NPT • Lazimpat Ward 2</p>
+                    </div>
+                  </div>
+                </section>
+              </div>
+
+              {/* Right Summary */}
+              <aside className="lg:col-span-5 xl:col-span-4 flex flex-col gap-6">
+                <div className="border border-surface-variant bg-surface p-6 flex flex-col gap-4">
+                  <div className="flex items-center justify-between pb-3 border-b border-surface-variant">
+                    <span className="font-space text-xs uppercase tracking-widest text-on-surface-variant font-semibold">Delivery Address</span>
+                    <span className="material-symbols-outlined text-sm">pin_drop</span>
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    <span className="font-space text-base uppercase font-medium">Siddhartha Thapa</span>
+                    <span className="font-mono text-xs text-on-surface-variant">+977 9801234567</span>
+                    <p className="text-xs text-on-surface-variant leading-relaxed mt-1">
+                      Lazimpat, Ward No. 2, Near French Embassy Enclave, Kathmandu, Bagmati Province 44600, Nepal
+                    </p>
+                  </div>
+                </div>
+
+                <div className="border border-surface-variant bg-surface p-6 flex flex-col gap-6">
+                  <div className="flex items-center justify-between pb-3 border-b border-surface-variant">
+                    <span className="font-space text-xs uppercase tracking-widest text-on-surface-variant font-semibold">Order Summary</span>
+                    <span className="font-mono text-xs text-secondary font-bold">VERIFIED</span>
+                  </div>
+                  <div className="flex flex-col gap-2 font-mono text-xs">
+                    <div className="flex justify-between">
+                      <span className="text-on-surface-variant">Apex Carbon Helmet</span>
+                      <span>NPR 48,500</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-on-surface-variant">Kevlar Moto Gloves</span>
+                      <span>NPR 12,500</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-on-surface-variant">Valley Express Dispatch</span>
+                      <span className="text-secondary font-semibold">FREE</span>
+                    </div>
+                    <div className="pt-3 border-t border-surface-variant flex justify-between text-sm font-bold font-space">
+                      <span>Total Paid</span>
+                      <span>NPR 61,000</span>
+                    </div>
+                  </div>
+
+                  <button 
+                    onClick={() => alert("Downloading VAT Invoice PDF (PAN: 601294812)...")}
+                    className="w-full py-3 bg-primary text-on-primary font-space text-[11px] uppercase tracking-widest hover:bg-secondary transition-colors"
+                  >
+                    Download VAT Invoice
+                  </button>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // 5. SCREEN 5: Saved Delivery Addresses
+    function SavedAddressesScreen() {
+      const [showNewAddress, setShowNewAddress] = useState(false);
+      const [addresses, setAddresses] = useState([
+        {
+          id: 1,
+          name: "Home (Lazimpat)",
+          recipient: "Siddhartha Thapa",
+          phone: "+977 9801234567",
+          address: "Lazimpat, Ward No. 2, Near French Embassy Enclave, Kathmandu 44600",
+          notes: "Leave with security if delivered after 17:00. Bike parking available inside front gate.",
+          isDefault: true
+        },
+        {
+          id: 2,
+          name: "Patan Workshop",
+          recipient: "Bikash Shrestha",
+          phone: "+977 9841987654",
+          address: "Sector B, Bay #04, Patan Industrial Estate, Lagankhel, Lalitpur 44700",
+          notes: "Deliver parcel directly to reception / roll-up door. Signature required upon receipt.",
+          isDefault: false
+        }
+      ]);
+
+      const handleAddAddress = (e) => {
+        e.preventDefault();
+        const form = e.target;
+        const newAddr = {
+          id: Date.now(),
+          name: form.nickname.value,
+          recipient: form.recipient.value,
+          phone: "+977 " + form.phone.value,
+          address: form.address.value,
+          notes: form.notes.value || "Standard delivery protocol.",
+          isDefault: form.isDefault.checked
+        };
+        setAddresses([newAddr, ...addresses]);
+        setShowNewAddress(false);
+        alert("New delivery address saved to Kathmandu fleet registry.");
+      };
+
+      return (
+        <div className="w-full px-5 md:px-10 lg:px-16 py-12">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-surface-variant mb-10">
+            <div>
+              <span className="font-space text-[10px] uppercase text-secondary tracking-widest font-semibold">Address Logistics</span>
+              <h1 className="font-space text-3xl md:text-4xl uppercase tracking-tight text-on-surface mt-1 font-medium">Saved Delivery Addresses</h1>
+              <p className="text-sm text-on-surface-variant mt-1">Manage dispatch hubs and delivery protocols for instantaneous checkout across Nepal.</p>
+            </div>
+            <button 
+              onClick={() => setShowNewAddress(!showNewAddress)}
+              className="px-6 py-3 bg-primary text-on-primary font-space text-[11px] uppercase tracking-widest hover:bg-secondary transition-colors shrink-0 flex items-center gap-2"
+            >
+              <span className="material-symbols-outlined text-[16px]">add</span>
+              <span>{showNewAddress ? 'Close Form' : 'Add New Address'}</span>
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <AccountSidebar activeTab="addresses" />
+
+            <div className="lg:col-span-8 flex flex-col gap-8">
+              {showNewAddress && (
+                <div className="bg-surface-container-lowest p-6 border-2 border-primary transition-all">
+                  <h3 className="font-space text-lg uppercase font-medium mb-4">Add New Delivery Location</h3>
+                  <form onSubmit={handleAddAddress} className="space-y-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block font-space text-[10px] uppercase text-on-surface-variant mb-1">Address Label *</label>
+                        <input name="nickname" required placeholder="e.g. Workshop Hub, Pokhara Villa" className="w-full p-2.5 bg-surface-container-low border border-surface-variant text-sm focus:outline-none focus:border-primary" />
+                      </div>
+                      <div>
+                        <label className="block font-space text-[10px] uppercase text-on-surface-variant mb-1">Recipient Name *</label>
+                        <input name="recipient" required placeholder="Full Legal Name" className="w-full p-2.5 bg-surface-container-low border border-surface-variant text-sm focus:outline-none focus:border-primary" />
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block font-space text-[10px] uppercase text-on-surface-variant mb-1">Phone Number (+977) *</label>
+                        <input name="phone" required placeholder="98XXXXXXXX" pattern="[0-9]{10}" className="w-full p-2.5 bg-surface-container-low border border-surface-variant text-sm focus:outline-none focus:border-primary" />
+                      </div>
+                      <div>
+                        <label className="block font-space text-[10px] uppercase text-on-surface-variant mb-1">Province / Region</label>
+                        <select className="w-full p-2.5 bg-surface-container-low border border-surface-variant text-sm focus:outline-none">
+                          <option>Bagmati — Kathmandu Metro</option>
+                          <option>Bagmati — Lalitpur Urban</option>
+                          <option>Gandaki — Pokhara Valley</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div>
+                      <label className="block font-space text-[10px] uppercase text-on-surface-variant mb-1">Street Address, Ward & Landmark *</label>
+                      <input name="address" required placeholder="Ward No, Tole, Landmark" className="w-full p-2.5 bg-surface-container-low border border-surface-variant text-sm focus:outline-none focus:border-primary" />
+                    </div>
+                    <div>
+                      <label className="block font-space text-[10px] uppercase text-on-surface-variant mb-1">Delivery Notes</label>
+                      <textarea name="notes" placeholder="Gate codes, call instructions..." rows="2" className="w-full p-2.5 bg-surface-container-low border border-surface-variant text-sm focus:outline-none focus:border-primary"></textarea>
+                    </div>
+                    <div className="flex items-center justify-between pt-2">
+                      <label className="flex items-center gap-2 cursor-pointer text-xs">
+                        <input type="checkbox" name="isDefault" className="accent-primary" />
+                        <span>Set as default delivery hub</span>
+                      </label>
+                      <div className="flex gap-2">
+                        <button type="button" onClick={() => setShowNewAddress(false)} className="px-4 py-2 border border-surface-variant text-xs font-space uppercase">Cancel</button>
+                        <button type="submit" className="px-6 py-2 bg-primary text-white text-xs font-space uppercase hover:bg-secondary">Save Address</button>
+                      </div>
+                    </div>
+                  </form>
+                </div>
+              )}
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {addresses.map((addr) => (
+                  <article key={addr.id} className={`p-6 bg-surface-container-lowest border ${addr.isDefault ? 'border-2 border-primary' : 'border-surface-variant'} flex flex-col justify-between gap-4 shadow-sm`}>
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <span className="font-space text-sm font-semibold uppercase">{addr.name}</span>
+                        {addr.isDefault && (
+                          <span className="px-2 py-0.5 bg-primary text-white font-space text-[10px] uppercase">Default</span>
+                        )}
+                      </div>
+                      <div className="text-xs text-on-surface-variant space-y-1">
+                        <p className="font-medium text-on-surface">{addr.recipient} • {addr.phone}</p>
+                        <p>{addr.address}</p>
+                      </div>
+                      <div className="p-3 bg-surface-container-low text-xs border-l-2 border-secondary">
+                        <strong className="font-space uppercase text-[10px] block mb-0.5 text-secondary">Instructions</strong>
+                        <p className="text-on-surface-variant">{addr.notes}</p>
+                      </div>
+                    </div>
+
+                    <div className="pt-3 border-t border-surface-variant flex items-center justify-between">
+                      {!addr.isDefault ? (
+                        <button 
+                          onClick={() => {
+                            setAddresses(addresses.map(a => ({ ...a, isDefault: a.id === addr.id })));
+                          }}
+                          className="font-space text-[10px] uppercase text-secondary hover:underline"
+                        >
+                          Set As Default
+                        </button>
+                      ) : <span className="font-mono text-xs text-on-surface">Active Primary Hub</span>}
+                      <button 
+                        onClick={() => setAddresses(addresses.filter(a => a.id !== addr.id))}
+                        className="font-space text-[10px] uppercase text-error hover:underline"
+                      >
+                        Remove
+                      </button>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // 6. SCREEN 6: Payment Methods & Wallets
+    function PaymentMethodsScreen() {
+      const [showAddModal, setShowAddModal] = useState(false);
+      const [activeTab, setActiveTab] = useState('wallet');
+
+      return (
+        <div className="w-full px-5 md:px-10 lg:px-16 py-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-surface-variant mb-10">
+            <div>
+              <span className="font-space text-[10px] uppercase text-secondary tracking-widest font-semibold">Nepal Payment Gateways</span>
+              <h1 className="font-space text-3xl md:text-4xl uppercase tracking-tight text-on-surface mt-1 font-medium">Payment Methods & Wallets</h1>
+              <p className="text-sm text-on-surface-variant mt-1">Manage saved digital wallets, cards, and instant payment options across Nepal.</p>
+            </div>
+            <button 
+              onClick={() => setShowAddModal(true)}
+              className="px-6 py-3 bg-primary text-on-primary font-space text-[11px] uppercase tracking-widest hover:bg-secondary transition-colors shrink-0 flex items-center gap-2"
+            >
+              <span className="material-symbols-outlined text-[16px]">add</span>
+              <span>Add Payment Method</span>
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <AccountSidebar activeTab="payments" />
+
+            <div className="lg:col-span-8 flex flex-col gap-6">
+              {/* eSewa */}
+              <div className="bg-surface-container-lowest p-6 border border-surface-variant flex flex-col gap-4 shadow-sm">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 bg-emerald-600/10 text-emerald-700 flex items-center justify-center font-bold text-lg">e</div>
+                    <div>
+                      <h3 className="font-space text-base uppercase font-medium">eSewa Mobile Wallet</h3>
+                      <span className="font-mono text-xs text-on-surface-variant">Linked ID: 9801234567 (Siddhartha Thapa)</span>
+                    </div>
+                  </div>
+                  <span className="px-2.5 py-1 bg-primary text-on-primary font-space text-[10px] uppercase">Default</span>
+                </div>
+                <div className="p-3 bg-surface-container-low text-xs font-mono text-on-surface-variant flex items-center justify-between">
+                  <span>● Active & Connected • Instant OTP Clearance</span>
+                  <span>Limits: NPR 200,000 / day</span>
+                </div>
+              </div>
+
+              {/* Khalti */}
+              <div className="bg-surface-container-lowest p-6 border border-surface-variant flex flex-col gap-4 shadow-sm">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 bg-purple-600/10 text-purple-700 flex items-center justify-center font-bold text-lg">K</div>
+                    <div>
+                      <h3 className="font-space text-base uppercase font-medium">Khalti Digital Wallet</h3>
+                      <span className="font-mono text-xs text-on-surface-variant">Linked ID: 9801234567</span>
+                    </div>
+                  </div>
+                  <span className="font-mono text-xs text-on-surface-variant">Active</span>
+                </div>
+              </div>
+
+              {/* Card */}
+              <div className="bg-surface-container-lowest p-6 border border-surface-variant flex flex-col gap-4 shadow-sm">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 bg-surface-container flex items-center justify-center text-on-surface">
+                      <span className="material-symbols-outlined text-[20px]">credit_card</span>
+                    </div>
+                    <div>
+                      <h3 className="font-space text-base uppercase font-medium">Nabil Bank Visa Platinum Debit</h3>
+                      <span className="font-mono text-xs text-on-surface-variant">•••• •••• •••• 4289 (Exp 08/27)</span>
+                    </div>
+                  </div>
+                  <span className="font-mono text-xs text-on-surface-variant">Domestic</span>
+                </div>
+              </div>
+
+              {showAddModal && (
+                <div className="p-6 bg-surface-container-low border-2 border-primary space-y-4">
+                  <div className="flex justify-between items-center">
+                    <h4 className="font-space text-base uppercase font-semibold">Enroll Payment Channel</h4>
+                    <button onClick={() => setShowAddModal(false)} className="text-on-surface-variant hover:text-on-surface">✕</button>
+                  </div>
+                  <div className="flex gap-2">
+                    {['wallet', 'card', 'bank'].map(t => (
+                      <button 
+                        key={t}
+                        onClick={() => setActiveTab(t)}
+                        className={`px-4 py-2 font-space text-xs uppercase ${activeTab === t ? 'bg-primary text-white' : 'bg-surface-container text-on-surface'}`}
+                      >
+                        {t}
+                      </button>
+                    ))}
+                  </div>
+                  <p className="text-xs text-on-surface-variant">Enter account identifiers for one-time tokenization compliant with Nepal Rastra Bank protocols.</p>
+                  <input placeholder="Identifier / Account Mobile" className="w-full p-2.5 bg-surface text-sm border border-surface-variant" />
+                  <button 
+                    onClick={() => { alert("Instrument tokenized and stored successfully."); setShowAddModal(false); }}
+                    className="w-full py-2.5 bg-primary text-white font-space text-xs uppercase"
+                  >
+                    Confirm & Link
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // 7. SCREEN 7: Product Detail Screen (Apex Carbon Helmet)
+    function ProductDetailScreen({ onAddToCart }) {
+      const [quantity, setQuantity] = useState(1);
+      const [selectedSize, setSelectedSize] = useState("M");
+      const [selectedColor, setSelectedColor] = useState("Matte Carbon / Tan Leather");
+      const [activeImg, setActiveImg] = useState("https://lh3.googleusercontent.com/aida-public/AB6AXuBke2xBxiopQZzId9RGJWXCQmtiiwpYDaGths_dSCkpJGiEJeVEuce6wfI9TF_i9EX7QlOSHdQ7kTQ2-k89zTxaDvgPVr9N7DQDJPNSdOpFQNUgVfgUdCHpAxSSw8aAxJ6_NmdlRBma7Eaho1K2KkaMbXjIeo9iLRDsgstWYh_FaC6YschNvaofGOzSi6SzOWe2V26EtE9nxiTIkbG0IaszrMcsp8CkXDaUEhcYUkc");
+      const [isWishlisted, setIsWishlisted] = useState(false);
+      const [addedFeedback, setAddedFeedback] = useState(false);
+
+      const handleAdd = () => {
+        onAddToCart({
+          id: 1,
+          title: "Apex Carbon Helmet",
+          code: "RPM-HLM-2025",
+          ref: "AC-904-BLK",
+          price: 48500,
+          spec: `Size ${selectedSize} • ${selectedColor}`,
+          img: activeImg,
+          qty: quantity
+        });
+        setAddedFeedback(true);
+        setTimeout(() => setAddedFeedback(false), 2000);
+      };
+
+      return (
+        <div className="flex flex-col w-full">
+          <div className="w-full px-5 md:px-10 lg:px-16 py-4">
+            <nav className="flex items-center gap-2 text-xs font-space uppercase text-on-surface-variant">
+              <Link to="/shop" className="hover:text-on-surface">Shop</Link>
+              <span>/</span>
+              <Link to="/shop?category=helmets" className="hover:text-on-surface">Helmets</Link>
+              <span>/</span>
+              <span className="text-on-surface font-semibold">Apex Carbon</span>
+            </nav>
+          </div>
+
+          <div className="w-full px-5 md:px-10 lg:px-16 pb-20">
+            <div className="flex flex-col lg:flex-row gap-12 items-start">
+              {/* Gallery (60%) */}
+              <div className="w-full lg:w-[58%] flex flex-col gap-4">
+                <div className="relative w-full aspect-[4/3] bg-surface-container-low overflow-hidden">
+                  <img src={activeImg} alt="Apex Carbon" className="w-full h-full object-cover" />
+                  <div className="absolute top-4 left-4 bg-surface/80 backdrop-blur-sm px-3 py-1 font-mono text-xs uppercase">
+                    Series 04 / Performance
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-3 gap-4">
+                  {[
+                    "https://lh3.googleusercontent.com/aida-public/AB6AXuBke2xBxiopQZzId9RGJWXCQmtiiwpYDaGths_dSCkpJGiEJeVEuce6wfI9TF_i9EX7QlOSHdQ7kTQ2-k89zTxaDvgPVr9N7DQDJPNSdOpFQNUgVfgUdCHpAxSSw8aAxJ6_NmdlRBma7Eaho1K2KkaMbXjIeo9iLRDsgstWYh_FaC6YschNvaofGOzSi6SzOWe2V26EtE9nxiTIkbG0IaszrMcsp8CkXDaUEhcYUkc",
+                    "https://lh3.googleusercontent.com/aida-public/AB6AXuC2jlS33ng6FBQgD6o8MKjH1gQK7aqfw1wLy8EbfeweJFey4iaLL8a0J2uSKJEpqmS_SN40zJC8_KbKeubxtwluE-MClKIaXWr0V4OLVozP_8dfBImW_wte8JZ7ScrS5rJIJyVHuDm5SxYJ_lAgrze5LXTZqEnAlPuSC5IWqJdWmDAa0ku5NOlL9NtHKtC-BlBs3zr7ulqQe9K5MqpwSIQi49yrT_C4nzCqBzUbm4A",
+                    "https://lh3.googleusercontent.com/aida-public/AB6AXuAMC9ZtQGdu0DjBb_NgzniYhO6BV0_JWcZBqjp0fa_3Pz_aiAzMWUt_KiCJBwNMcUGvpM1U5r_i5xQ8ToQY0GatDVcrq-QQy7AbG93vwLlDNARsoqgk52zRrVPK-9HpnsK9vY_8HNUTuHhVy2jnfJGtFzX1JlZMbIRtdjy9TpWIKRyZABFg4Q92X2TSt484WPlG973lj857ffeUEXc286s2rv_O0Sb3zwrGGn-P5ec"
+                  ].map((src, i) => (
+                    <button key={i} onClick={() => setActiveImg(src)} className="aspect-[4/3] bg-surface-container-low overflow-hidden border border-surface-variant/40">
+                      <img src={src} className="w-full h-full object-cover" alt="thumb" />
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Buying Column (40%) */}
+              <div className="w-full lg:w-[42%] flex flex-col gap-6 lg:sticky lg:top-24">
+                <div className="bg-surface-container-lowest p-6 border border-surface-variant flex flex-col gap-2">
+                  <span className="font-space text-[10px] uppercase text-secondary tracking-widest font-semibold">Edition 01 / Heritage Performance</span>
+                  <h1 className="font-space text-3xl uppercase tracking-tight font-medium">Apex Carbon Helmet</h1>
+                  <span className="font-space text-2xl font-bold mt-1">NPR 48,500</span>
+                  <p className="text-sm text-on-surface-variant leading-relaxed mt-2">
+                    Ultra-lightweight autoclaved carbon fiber shell engineered for touring and cafe racers. Lined with hand-stitched tan calfskin leather and anti-fog magnetic visor.
+                  </p>
+                </div>
+
+                <div className="bg-surface-container-lowest p-6 border border-surface-variant flex flex-col gap-6">
+                  <div>
+                    <span className="font-space text-[10px] uppercase text-on-surface-variant block mb-2">Shell Size</span>
+                    <div className="grid grid-cols-4 gap-2">
+                      {['S', 'M', 'L', 'XL'].map(s => (
+                        <button 
+                          key={s} 
+                          onClick={() => setSelectedSize(s)}
+                          className={`py-3 font-space text-xs uppercase ${selectedSize === s ? 'bg-primary text-white font-bold' : 'bg-surface-container-low text-on-surface hover:bg-surface-variant'}`}
+                        >
+                          {s}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-3">
+                    <div className="flex items-center bg-surface-container-low px-2 py-1">
+                      <button onClick={() => setQuantity(Math.max(1, quantity - 1))} className="p-2"><span className="material-symbols-outlined text-sm">remove</span></button>
+                      <span className="font-mono text-sm px-4 font-bold">{quantity}</span>
+                      <button onClick={() => setQuantity(quantity + 1)} className="p-2"><span className="material-symbols-outlined text-sm">add</span></button>
+                    </div>
+
+                    <button 
+                      onClick={handleAdd}
+                      className={`flex-1 py-4 font-space text-xs uppercase tracking-widest text-white transition-colors ${addedFeedback ? 'bg-emerald-600' : 'bg-primary hover:bg-secondary'}`}
+                    >
+                      {addedFeedback ? 'Added to Cart' : `Add to Cart — NPR ${(48500 * quantity).toLocaleString()}`}
+                    </button>
+                  </div>
+
+                  <div className="flex items-center justify-between text-xs pt-2">
+                    <button 
+                      onClick={() => setIsWishlisted(!isWishlisted)}
+                      className="flex items-center gap-1.5 uppercase font-space text-on-surface-variant hover:text-secondary"
+                    >
+                      <span className="material-symbols-outlined text-base" style={{ fontVariationSettings: isWishlisted ? "'FILL' 1" : "'FILL' 0" }}>favorite</span>
+                      <span>{isWishlisted ? 'Saved' : 'Save to Wishlist'}</span>
+                    </button>
+                    <span className="font-mono text-emerald-700">● In Stock • Dispatch 24h</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // 8 & 12. SCREEN 8 / 12: Cart (Populated vs Empty)
+    function CartScreen({ cart, onUpdateQty, onRemoveItem }) {
+      const navigate = useNavigate();
+      const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      const total = subtotal + 2700; // subtotal + tax
+
+      if (cart.length === 0) {
+        return (
+          <div className="w-full px-5 md:px-10 lg:px-16 py-16 flex flex-col items-center justify-center text-center">
+            <div className="w-24 h-24 bg-surface-container flex items-center justify-center rounded-full mb-6">
+              <span className="material-symbols-outlined text-4xl text-outline">shopping_bag</span>
+            </div>
+            <h1 className="font-space text-3xl uppercase tracking-tight font-medium mb-2">Your Cart Is Currently Empty</h1>
+            <p className="text-sm text-on-surface-variant max-w-md mb-8">You have not selected any protective equipment or components yet.</p>
+            <div className="flex gap-4">
+              <Link to="/shop" className="px-8 py-3 bg-primary text-white font-space text-xs uppercase tracking-widest hover:bg-secondary transition-colors">
+                Explore Catalogue
+              </Link>
+              <Link to="/account/wishlist" className="px-8 py-3 bg-surface-container text-on-surface font-space text-xs uppercase tracking-widest hover:bg-surface-container-high transition-colors">
+                View Saved Wishlist
+              </Link>
+            </div>
+          </div>
+        );
+      }
+
+      return (
+        <div className="w-full px-5 md:px-10 lg:px-16 py-12">
+          <div className="flex flex-col md:flex-row md:items-baseline justify-between mb-8 pb-4 border-b border-surface-variant">
+            <h1 className="font-space text-3xl uppercase tracking-tight font-medium">Shopping Cart ({cart.length} Items)</h1>
+            <span className="font-mono text-xs text-on-surface-variant">Kathmandu / Secure Checkout</span>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div className="lg:col-span-7 flex flex-col gap-6">
+              {cart.map(item => (
+                <div key={item.id} className="p-4 bg-surface-container-lowest border border-surface-variant flex gap-4 items-center justify-between">
+                  <div className="flex items-center gap-4">
+                    <img src={item.img} alt={item.title} className="w-20 h-20 object-cover bg-surface-container" />
+                    <div>
+                      <h3 className="font-space text-base uppercase font-medium">{item.title}</h3>
+                      <p className="text-xs text-on-surface-variant mt-0.5">{item.spec}</p>
+                      <span className="font-space text-xs font-bold text-on-surface mt-1 block">NPR {item.price.toLocaleString()}</span>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-4">
+                    <div className="flex items-center bg-surface-container-low px-2 py-1">
+                      <button onClick={() => onUpdateQty(item.id, -1)} className="p-1"><span className="material-symbols-outlined text-xs">remove</span></button>
+                      <span className="font-mono text-xs px-2">{item.qty}</span>
+                      <button onClick={() => onUpdateQty(item.id, 1)} className="p-1"><span className="material-symbols-outlined text-xs">add</span></button>
+                    </div>
+                    <button onClick={() => onRemoveItem(item.id)} className="text-on-surface-variant hover:text-error text-xs font-space uppercase">Remove</button>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <aside className="lg:col-span-5 bg-surface-container-lowest p-6 border border-surface-variant space-y-6">
+              <h2 className="font-space text-lg uppercase font-medium border-b border-surface-variant pb-2">Order Summary</h2>
+              <div className="space-y-2 text-sm font-mono">
+                <div className="flex justify-between">
+                  <span>Subtotal</span>
+                  <span>NPR {subtotal.toLocaleString()}</span>
+                </div>
+                <div className="flex justify-between text-secondary">
+                  <span>Valley Dispatch</span>
+                  <span>FREE</span>
+                </div>
+                <div className="flex justify-between text-on-surface-variant">
+                  <span>Estimated VAT (13%)</span>
+                  <span>NPR 2,700</span>
+                </div>
+                <div className="pt-4 border-t border-surface-variant flex justify-between font-bold text-lg font-space">
+                  <span>Total</span>
+                  <span>NPR {total.toLocaleString()}</span>
+                </div>
+              </div>
+
+              <Link to="/checkout/delivery" className="w-full py-4 bg-primary text-white font-space text-xs uppercase tracking-widest text-center block hover:bg-secondary transition-colors">
+                Proceed to Checkout
+              </Link>
+            </aside>
+          </div>
+        </div>
+      );
+    }
+
+    // 14. SCREEN 14: Checkout Delivery Step
+    function CheckoutDeliveryScreen() {
+      const navigate = useNavigate();
+      const [selectedAddress, setSelectedAddress] = useState("addr_1");
+      const [transit, setTransit] = useState("express");
+
+      return (
+        <div className="w-full px-5 md:px-10 lg:px-16 py-12">
+          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div className="lg:col-span-7 flex flex-col gap-8">
+              <div>
+                <span className="font-space text-[10px] uppercase text-secondary tracking-widest font-semibold">Step 02 of 03</span>
+                <h1 className="font-space text-3xl uppercase font-medium mt-1">Select Delivery Address</h1>
+              </div>
+
+              <div className="space-y-3">
+                {[
+                  { id: "addr_1", tag: "Home / Residence", name: "Siddhartha Thapa", addr: "House #42, Lazimpat Road, Ward 2, Kathmandu Valley, Bagmati Province 44600, Nepal" },
+                  { id: "addr_2", tag: "Workshop & Garage", name: "Siddhartha Thapa", addr: "Moto Hub, Industrial Estate, Sector B, Patan, Lalitpur, Bagmati Province 44700, Nepal" }
+                ].map(a => (
+                  <label key={a.id} className={`p-4 border block cursor-pointer transition-all ${selectedAddress === a.id ? 'border-2 border-primary bg-surface-bright' : 'border-surface-variant bg-surface-container-lowest'}`}>
+                    <div className="flex items-center gap-3">
+                      <input type="radio" name="addr" checked={selectedAddress === a.id} onChange={() => setSelectedAddress(a.id)} className="accent-primary" />
+                      <span className="font-space text-xs uppercase font-bold">{a.tag}</span>
+                    </div>
+                    <p className="text-xs text-on-surface-variant mt-2 pl-7">{a.addr}</p>
+                  </label>
+                ))}
+              </div>
+
+              <div>
+                <h2 className="font-space text-lg uppercase font-medium mb-3">Available Delivery Methods</h2>
+                <div className="space-y-2">
+                  <label className="p-4 border border-surface-variant bg-surface-container-lowest flex items-center justify-between cursor-pointer">
+                    <div className="flex items-center gap-3">
+                      <input type="radio" name="trans" checked={transit === "express"} onChange={() => setTransit("express")} className="accent-primary" />
+                      <div>
+                        <span className="font-space text-xs uppercase font-semibold">Kathmandu Valley Express Courier</span>
+                        <p className="text-xs text-on-surface-variant">Delivered today by 17:30 NPT via Dedicated Dispatch</p>
+                      </div>
+                    </div>
+                    <span className="font-space text-xs font-bold text-secondary">FREE</span>
+                  </label>
+                </div>
+              </div>
+
+              <Link to="/checkout/payment" className="py-4 bg-secondary text-white font-space text-xs uppercase tracking-widest text-center hover:bg-on-secondary-container transition-colors">
+                Continue to Payment
+              </Link>
+            </div>
+
+            <aside className="lg:col-span-5 bg-surface-container-lowest p-6 border border-surface-variant space-y-4">
+              <h3 className="font-space text-base uppercase font-medium">Order Summary (3 Items)</h3>
+              <div className="space-y-2 font-mono text-xs">
+                <div className="flex justify-between"><span>Apex Carbon Helmet</span><span>NPR 48,500</span></div>
+                <div className="flex justify-between"><span>Valkyrie Riding Jacket</span><span>NPR 32,800</span></div>
+                <div className="flex justify-between"><span>Titanium Heat Shield</span><span>NPR 11,500</span></div>
+                <div className="pt-2 border-t border-surface-variant flex justify-between font-bold text-sm">
+                  <span>Total Payable</span>
+                  <span>NPR 95,500</span>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      );
+    }
+
+    // 15. SCREEN 15: Checkout Payment Step
+    function CheckoutPaymentScreen() {
+      const navigate = useNavigate();
+      const [method, setMethod] = useState("cod");
+
+      const handleConfirm = () => {
+        navigate('/order-confirmed');
+      };
+
+      return (
+        <div className="w-full px-5 md:px-10 lg:px-16 py-12">
+          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div className="lg:col-span-7 flex flex-col gap-8">
+              <div>
+                <span className="font-space text-[10px] uppercase text-secondary tracking-widest font-semibold">Step 03 of 03</span>
+                <h1 className="font-space text-3xl uppercase font-medium mt-1">Payment & Review</h1>
+              </div>
+
+              <div className="space-y-3">
+                {[
+                  { id: "cod", label: "Cash on Delivery (COD)", desc: "Pay upon physical handover across Kathmandu Valley networks. Cash or dynamic QR." },
+                  { id: "esewa", label: "eSewa Digital Wallet", desc: "Immediate digital debit via registered eSewa portal credentials." },
+                  { id: "khalti", label: "Khalti Payment Gateway", desc: "Direct OTP-authenticated payment through Khalti wallet." }
+                ].map(p => (
+                  <label key={p.id} className={`p-4 border block cursor-pointer transition-all ${method === p.id ? 'border-2 border-primary bg-surface-bright' : 'border-surface-variant bg-surface-container-lowest'}`}>
+                    <div className="flex items-center gap-3">
+                      <input type="radio" name="pay" checked={method === p.id} onChange={() => setMethod(p.id)} className="accent-primary" />
+                      <span className="font-space text-xs uppercase font-bold">{p.label}</span>
+                    </div>
+                    <p className="text-xs text-on-surface-variant mt-2 pl-7">{p.desc}</p>
+                  </label>
+                ))}
+              </div>
+
+              <button 
+                onClick={handleConfirm}
+                className="py-4 bg-secondary text-white font-space text-xs uppercase tracking-widest hover:bg-on-secondary-container transition-colors"
+              >
+                Place Order — NPR 95,500
+              </button>
+            </div>
+
+            <aside className="lg:col-span-5 bg-surface-container-lowest p-6 border border-surface-variant space-y-4">
+              <h3 className="font-space text-base uppercase font-medium">Order Total</h3>
+              <div className="font-space text-2xl font-bold">NPR 95,500</div>
+              <p className="text-xs text-on-surface-variant">Includes 13% VAT and complimentary same-day Valley courier transit.</p>
+            </aside>
+          </div>
+        </div>
+      );
+    }
+
+    // 16. SCREEN 16: Order Confirmed
+    function OrderConfirmedScreen() {
+      return (
+        <div className="w-full px-5 md:px-10 lg:px-16 py-12 max-w-7xl mx-auto">
+          <header className="mb-10">
+            <span className="font-space text-[10px] uppercase text-secondary tracking-widest font-semibold">Order #RPM-ORD-9025 Confirmed</span>
+            <h1 className="font-space text-4xl uppercase tracking-tight font-medium mt-1">Thank You, Siddhartha.</h1>
+            <p className="text-sm text-on-surface-variant mt-2">Your requisition has been verified and registered with the Kathmandu Valley dispatch team.</p>
+          </header>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div className="lg:col-span-7 flex flex-col gap-6">
+              <div className="p-6 bg-surface-container-lowest border border-surface-variant space-y-4">
+                <h2 className="font-space text-base uppercase font-medium">Dispatch Status: Today 17:30 NPT</h2>
+                <p className="text-xs text-on-surface-variant">Courier assigned: Kathmandu Valley Express Courier (Fleet #04)</p>
+                <div className="p-3 bg-surface-container-low font-mono text-xs">
+                  Transit Manifest Code: TRK-NP-KTM-99214
+                </div>
+              </div>
+
+              <div className="flex gap-4">
+                <Link to="/account/orders" className="px-6 py-3 bg-primary text-white font-space text-xs uppercase tracking-widest hover:bg-secondary">
+                  View in Order History
+                </Link>
+                <Link to="/shop" className="px-6 py-3 bg-surface-container text-on-surface font-space text-xs uppercase tracking-widest hover:bg-surface-container-high">
+                  Continue Shopping
+                </Link>
+              </div>
+            </div>
+
+            <aside className="lg:col-span-5 bg-surface-container-lowest p-6 border border-surface-variant space-y-4">
+              <h3 className="font-space text-base uppercase font-medium">Payment Protocol</h3>
+              <p className="text-xs text-on-surface-variant">Cash on Delivery (COD) due upon handover: NPR 95,500.</p>
+            </aside>
+          </div>
+        </div>
+      );
+    }
+
+    // 10. SCREEN 10: Wishlist
+    function WishlistScreen({ wishlist, onMoveToCart }) {
+      return (
+        <div className="w-full px-5 md:px-10 lg:px-16 py-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-surface-variant mb-10">
+            <div>
+              <span className="font-space text-[10px] uppercase text-secondary tracking-widest font-semibold">Curated Fleet Registry</span>
+              <h1 className="font-space text-3xl md:text-4xl uppercase tracking-tight text-on-surface mt-1 font-medium">Saved Wishlist</h1>
+              <p className="text-sm text-on-surface-variant mt-1">Items saved for future acquisition. Stock levels monitored in real time across Nepal.</p>
+            </div>
+            <button 
+              onClick={() => alert("All 4 available units added to staging cart.")}
+              className="px-6 py-3 bg-primary text-on-primary font-space text-[11px] uppercase tracking-widest hover:bg-secondary transition-colors shrink-0"
+            >
+              Move All Available to Cart
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <AccountSidebar activeTab="wishlist" />
+
+            <div className="lg:col-span-8 flex flex-col gap-6">
+              {wishlist.map(item => (
+                <article key={item.id} className="p-6 bg-surface-container-lowest border border-surface-variant flex flex-col md:flex-row gap-6 items-center justify-between shadow-sm">
+                  <div className="flex items-center gap-6">
+                    <img src={item.img} alt={item.title} className="w-28 h-28 object-cover bg-surface-container" />
+                    <div>
+                      <span className="font-space text-[10px] uppercase text-secondary font-semibold">{item.series}</span>
+                      <h3 className="font-space text-lg uppercase font-medium">{item.title}</h3>
+                      <p className="text-xs text-on-surface-variant mt-1">{item.desc}</p>
+                      <span className="font-space text-base font-bold text-on-surface mt-2 block">NPR {item.price.toLocaleString()}</span>
+                    </div>
+                  </div>
+                  <div className="flex flex-col gap-2 shrink-0 w-full md:w-auto">
+                    <button 
+                      onClick={() => onMoveToCart(item)}
+                      className="px-6 py-2.5 bg-primary text-white font-space text-xs uppercase tracking-wider hover:bg-secondary transition-colors"
+                    >
+                      Add to Cart
+                    </button>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // 11 & 13. SCREEN 11 / 13: Order History Screen
+    function OrderHistoryScreen() {
+      const [filter, setFilter] = useState("all");
+
+      return (
+        <div className="w-full px-5 md:px-10 lg:px-16 py-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-surface-variant mb-10">
+            <div>
+              <span className="font-space text-[10px] uppercase text-secondary tracking-widest font-semibold">Account History</span>
+              <h1 className="font-space text-3xl md:text-4xl uppercase tracking-tight text-on-surface mt-1 font-medium">Order History</h1>
+              <p className="text-sm text-on-surface-variant mt-1">View current shipments, track live telemetry, and review past receipts across Nepal.</p>
+            </div>
+            <div className="flex gap-2">
+              <button 
+                onClick={() => setFilter(filter === 'empty' ? 'all' : 'empty')}
+                className="px-4 py-2 border border-surface-variant font-space text-[11px] uppercase tracking-wider"
+              >
+                Toggle Empty Filter State
+              </button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <AccountSidebar activeTab="orders" />
+
+            <div className="lg:col-span-8 flex flex-col gap-6">
+              {filter === 'empty' ? (
+                <div className="p-12 text-center border border-surface-variant bg-surface-container-lowest space-y-4">
+                  <span className="material-symbols-outlined text-4xl text-outline">inventory_2</span>
+                  <h3 className="font-space text-lg uppercase font-medium">No Orders Match Your Criteria</h3>
+                  <p className="text-xs text-on-surface-variant max-w-sm mx-auto">We couldn't find any orders matching your selected filter criteria in your account history.</p>
+                  <button onClick={() => setFilter('all')} className="px-6 py-2.5 bg-primary text-white font-space text-xs uppercase">Reset Filters</button>
+                </div>
+              ) : (
+                <div className="space-y-6">
+                  <article className="bg-surface-container-lowest border border-surface-variant p-6 space-y-4 shadow-sm">
+                    <div className="flex justify-between items-start border-b border-surface-variant pb-3">
+                      <div>
+                        <span className="font-mono text-xs text-on-surface-variant">Order #RPM-ORD-9024 • 18 Sep 2024</span>
+                        <h3 className="font-space text-base uppercase font-medium mt-1">Apex Carbon Helmet + Valkyrie Jacket</h3>
+                      </div>
+                      <span className="font-space text-base font-bold">NPR 95,500</span>
+                    </div>
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="text-secondary font-space uppercase font-semibold">● In Transit — Out for Delivery</span>
+                      <Link to="/order/RPM-ORD-9024" className="underline font-space uppercase">View Details →</Link>
+                    </div>
+                  </article>
+
+                  <article className="bg-surface-container-lowest border border-surface-variant p-6 space-y-4 shadow-sm">
+                    <div className="flex justify-between items-start border-b border-surface-variant pb-3">
+                      <div>
+                        <span className="font-mono text-xs text-on-surface-variant">Order #RPM-ORD-8941 • 16 Sep 2024</span>
+                        <h3 className="font-space text-base uppercase font-medium mt-1">Nomad Expedition Tank Bag 18L</h3>
+                      </div>
+                      <span className="font-space text-base font-bold">NPR 14,200</span>
+                    </div>
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="text-amber-700 font-space uppercase font-semibold">● Processing at Warehouse</span>
+                      <span className="font-mono text-on-surface-variant">Standard Courier</span>
+                    </div>
+                  </article>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // MAIN APP ROOT WITH MEMORYROUTER
+    function App() {
+      const [cart, setCart] = useState(initialCart);
+      const [wishlist, setWishlist] = useState(initialWishlist);
+
+      const handleAddToCart = (item) => {
+        setCart(prev => {
+          const exists = prev.find(p => p.id === item.id);
+          if (exists) {
+            return prev.map(p => p.id === item.id ? { ...p, qty: p.qty + (item.qty || 1) } : p);
+          }
+          return [...prev, { ...item, qty: item.qty || 1 }];
+        });
+      };
+
+      const handleUpdateQty = (id, delta) => {
+        setCart(prev => prev.map(item => {
+          if (item.id === id) {
+            const newQty = item.qty + delta;
+            return newQty > 0 ? { ...item, qty: newQty } : null;
+          }
+          return item;
+        }).filter(Boolean));
+      };
+
+      const handleRemoveItem = (id) => {
+        setCart(prev => prev.filter(item => item.id !== id));
+      };
+
+      const handleMoveWishlistToCart = (item) => {
+        handleAddToCart({
+          id: item.id,
+          title: item.title,
+          price: item.price,
+          spec: item.spec,
+          img: item.img,
+          qty: 1
+        });
+        alert(`Added ${item.title} to shopping cart.`);
+      };
+
+      const cartItemCount = cart.reduce((sum, item) => sum + item.qty, 0);
+
+      return (
+        <MemoryRouter initialEntries={["/"]}>
+          <div className="min-h-screen flex flex-col bg-surface text-on-surface antialiased">
+            <Header cartCount={cartItemCount} wishlistCount={wishlist.length} />
+            <main className="flex-1 w-full pt-16 flex flex-col">
+              <Routes>
+                <Route path="/" element={<HomeScreen onAddToCart={handleAddToCart} />} />
+                <Route path="/shop" element={<ShopScreen />} />
+                <Route path="/product/apex-carbon" element={<ProductDetailScreen onAddToCart={handleAddToCart} />} />
+                <Route path="/cart" element={<CartScreen cart={cart} onUpdateQty={handleUpdateQty} onRemoveItem={handleRemoveItem} />} />
+                <Route path="/checkout/delivery" element={<CheckoutDeliveryScreen />} />
+                <Route path="/checkout/payment" element={<CheckoutPaymentScreen />} />
+                <Route path="/order-confirmed" element={<OrderConfirmedScreen />} />
+                <Route path="/account" element={<AccountOverviewScreen />} />
+                <Route path="/account/addresses" element={<SavedAddressesScreen />} />
+                <Route path="/account/payments" element={<PaymentMethodsScreen />} />
+                <Route path="/account/orders" element={<OrderHistoryScreen />} />
+                <Route path="/order/:orderId" element={<OrderDetailScreen />} />
+                <Route path="/account/wishlist" element={<WishlistScreen wishlist={wishlist} onMoveToCart={handleMoveWishlistToCart} />} />
+              </Routes>
+            </main>
+            <Footer />
+          </div>
+        </MemoryRouter>
+      );
+    }
+
+    const root = createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>

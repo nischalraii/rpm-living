@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{{ status }} — RPM Living</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+        >
+        <style>
+            body { margin: 0; background: #faf9f5; color: #1b1c1a; font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+            .wrap { max-width: 42rem; margin: 0 auto; padding: 4rem 1.5rem; }
+            .brand { font-family: "Space Grotesk", Inter, sans-serif; font-weight: 700; letter-spacing: .12em; font-size: .8rem; }
+            .code { font-family: "Space Grotesk", Inter, sans-serif; font-size: 6rem; line-height: 1; color: #a1401c; margin: 2rem 0 0; }
+            h1 { font-family: "Space Grotesk", Inter, sans-serif; font-size: 1.8rem; margin: .5rem 0 1rem; }
+            p { line-height: 1.6; color: #444846; max-width: 34rem; }
+            .actions { margin-top: 2rem; display: flex; gap: .75rem; flex-wrap: wrap; }
+            a.button { background: #171918; color: #faf9f5; padding: .8rem 1.4rem; border-radius: .25rem; text-decoration: none; font-weight: 600; }
+            a.link { color: #171918; padding: .8rem .4rem; font-weight: 600; }
+            .contact { margin-top: 3rem; font-size: .9rem; }
+        </style>
+    </head>
+    <body>
+        <main class="wrap">
+            <p class="brand">RPM LIVING — KATHMANDU</p>
+            <p class="code">{{ status }}</p>
+            <h1>{{ message }}</h1>
+            <p>
+                That request could not be completed. Head back to the shop, or get in touch
+                and we will point you to the right gear.
+            </p>
+            <div class="actions">
+                <a class="button" href="/shop">Browse the shop</a>
+                <a class="link" href="/">Return home</a>
+            </div>
+            <p class="contact">
+                Need a hand? <a href="mailto:concierge@rpmliving.com.np">concierge@rpmliving.com.np</a>
+                · <a href="tel:+97714410000">+977 1 4410000</a>
+            </p>
+        </main>
+    </body>
+</html>
